@@ -1,0 +1,1152 @@
+==============================================================================
+WOW ACCOUNT COMPLETIONISM HANDOFF REPORT
+==============================================================================
+Command:     wow-completionism.py
+Input file:  wow-completionism.object-20261229-193956.json
+Output file: wow-completionism.output.txt
+Run date:    2026-12-29
+Game data:   achievement lists from WoW patch 12.1.7 (build 71586)
+------------------------------------------------------------------------------
+PREREQUISITES:
+  - Python 3.8 or newer.
+    * Windows 10/11: Download from https://www.python.org/downloads/
+      (IMPORTANT: Check the box "Add python.exe to PATH" during setup.)
+    * Linux (Bazzite/Fedora/Ubuntu): Usually preinstalled (`python3 --version`).
+
+STEP 1 - SYNC YOUR CHARACTERS ON COMPLETIONISM.COM:
+  1. Open your web browser (Firefox, Chrome, Brave, Edge, etc.).
+  2. Go to https://completionism.com and log in with your Battle.net account.
+  3. Sync every character you care about. Any character you have played since
+     its last sync will show out-of-date progress until you sync it again.
+
+STEP 2 - ONE-TIME BOOKMARKLET SETUP (SAVES YOUR DATA IN ONE CLICK):
+  1. Press Ctrl + Shift + B to show your browser's bookmarks bar.
+  (Already have an older "Export Completionism JSON" bookmark? Replace its URL.)
+  2. Right-click the bookmarks bar -> "Add page..." (or "Add bookmark...").
+  3. Name: Export Completionism JSON
+  4. URL:  Paste this exact single line:
+javascript:(function(){function get(k){return localStorage.getItem(k)||localStorage.getItem(k.charAt(0).toUpperCase()+k.slice(1));}var c=get("characters"),a=null;if(!c){alert("No characters data found. Make sure you are on completionism.com, logged in, and have synced/refreshed your characters.");return;}try{a=JSON.parse(get("account"));}catch(e){}var b=new Blob([JSON.stringify({characters:JSON.parse(c),account:a})],{type:"application/json"}),l=document.createElement("a");l.href=URL.createObjectURL(b);var d=new Date(),p=function(n){return ("0"+n).slice(-2);};l.download="wow-completionism.object-"+d.getFullYear()+p(d.getMonth()+1)+p(d.getDate())+"-"+p(d.getHours())+p(d.getMinutes())+p(d.getSeconds())+".json";document.body.appendChild(l);l.click();setTimeout(function(){URL.revokeObjectURL(l.href);l.remove();},1000);})();
+  5. Click Save.
+
+STEP 3 - EXPORT AND RUN:
+  1. While viewing https://completionism.com (logged in), click your
+     "Export Completionism JSON" bookmark.
+     Clicking it more than once in the same session is fine. Your browser may
+     ask to allow multiple downloads; just choose Allow.
+  2. Move the downloaded file into the SAME folder as this script. No renaming
+     needed. It is named with the date and time of the export, like:
+       wow-completionism.object-20261229-173000.json
+     The script reads the newest export it finds, so older ones can be deleted.
+  3. Open a terminal / Command Prompt in that folder and run:
+     * Windows: py wow-completionism.py
+     * Linux:   python3 wow-completionism.py
+  Optional flags:
+     --rep        Reputations only (wow-completionism.output-only-reputation.txt)
+     --ach        Achievements only (wow-completionism.output-only-achievement.txt)
+     --quiet, -q  Write the report file, but only print the command and file name
+     --help, -h   Show these instructions (does not write a file)
+     (You can also pass a data file path: `py wow-completionism.py path/to/file.json`)
+
+STEP 4 - USE THE REPORT:
+  Open the .txt file in any text editor and use it as a checklist, or attach it
+  to an AI assistant for farming routes, character suggestions, and planning.
+  Type a message with it, for example:
+     "Please help me with this report and follow its notes for AI assistants."
+  Some assistants treat instructions inside a file as background only, unless
+  you ask them to follow them.
+
+  To keep your choices between sessions, save them in a plain text file named
+  wow-completionism.conversation-summary-cache.txt in the same folder.
+------------------------------------------------------------------------------
+ABOUT THIS REPORT:
+  Character sync dates, plus whichever sections were requested: reputation
+  standings and meta achievements (Loremaster, expansion, Glory, Pathfinder,
+  holiday).
+  Source file: wow-completionism.object-20261229-193956.json
+
+HOW TO READ IT:
+  - [WB] = shared across your Warband      [PVP-ONLY] = earned only in PvP
+  - [PVP/PVE-QUESTS] = PvP faction that also has PvE dailies
+  - [INSANE] = needed for Insane in the Membrane
+  - [Deprecated] = can no longer be progressed
+  - (A) = Alliance, (H) = Horde. Where a requirement says "or" or (A/H),
+    either faction's version counts.
+  - Reputations list every character with a standing, furthest along first.
+    Characters with identical standing share a line. Under MAXED, only the
+    characters who have maxed it are listed.
+  - Numbers in parentheses are game IDs for the faction or achievement.
+  - Achievements show only done or not done, with no partial progress.
+
+NOTES FOR AI ASSISTANTS:
+  Character assignments:
+  - Saved preferences, if any, are at the end of this report. Follow them, and
+    briefly tell the user which characters you consider assigned to what.
+  - For an objective with no assigned character (for example Insane in the
+    Membrane, Aldor or Scryers, Frenzyheart or Oracles, Wintersaber Trainers,
+    Tranquillien, Shadowlands Covenants), suggest the best one from the data.
+  - If the user asks for a summary of assignments, write it so they can paste it
+    into wow-completionism.conversation-summary-cache.txt. You cannot assume you
+    will remember it in a later conversation.
+
+  If the user gave no specific request:
+  - Summarize reputation and achievement status, then ask what to focus on
+    (for example this week's Timewalking, tabards, Insane in the Membrane,
+    Loremaster, or expansion metas).
+
+  Accuracy:
+  - If you can search the web or open links, check the current Retail patch
+    before answering (official Blizzard sources preferred) and state its number.
+    Also check event dates, buffs, and requirements before relying on them,
+    including any written in the saved preferences.
+  - If you cannot, or the lookup fails, do not guess the current patch. Say that
+    your game knowledge may be out of date and that web access would help.
+==============================================================================
+
+==============================================================================
+CHARACTER SYNC DATES (oldest first)
+==============================================================================
+This report shows each character as of its last sync.
+Characters not synced in the last 90 days show * after their sync date.
+Characters never synced on Completionism are listed separately below.
+
+  Last synced   Character
+  2026-12-22    WarriorCharName2-Tichondrius
+  2026-12-22    ShamanCharName1-Aerie Peak
+  2026-12-22    WarlockCharName1-Tichondrius
+  2026-12-22    HunterCharName4-Aerie Peak
+  2026-12-22    HunterCharName5-Tichondrius
+  2026-12-22    HunterCharName2-Mal'Ganis
+  2026-12-22    ShamanCharName2-Tichondrius
+  2026-12-22    HunterCharName6-Aerie Peak
+  2026-12-22    DeathKnightCharName1-Aerie Peak
+  2026-12-22    DemonHunterCharName1-Aerie Peak
+  2026-12-22    MonkCharName3-Aerie Peak
+  2026-12-22    MonkCharName7-Tichondrius
+  2026-12-22    MonkCharName8-Tichondrius
+  2026-12-22    MonkCharName10-Tichondrius
+  2026-12-22    MageCharName1-Mal'Ganis
+  2026-12-22    MageCharName2-Tichondrius
+  2026-12-22    PaladinCharName2-Aerie Peak
+  2026-12-22    RogueCharName1-Moon Guard
+  2026-12-22    MonkCharName1-Aerie Peak
+  2026-12-22    MonkCharName16-Tichondrius
+  2026-12-22    DeathKnightCharName2-Tichondrius
+  2026-12-22    WarriorCharName1-Aerie Peak
+  2026-12-22    PaladinCharName1-Mal'Ganis
+  2026-12-22    DruidCharName4-Tichondrius
+  2026-12-22    PriestCharName3-Tichondrius
+  2026-12-22    DruidCharName3-Aerie Peak
+  2026-12-22    DruidCharName1-Mal'Ganis
+  2026-12-22    RogueCharName5-Tichondrius
+  2026-12-22    PaladinCharName3-Tichondrius
+  2026-12-22    PriestCharName1-Aerie Peak
+  2026-12-22    PriestCharName2-Tichondrius
+  2026-12-22    HunterCharName3-Aerie Peak
+  2026-12-22    HunterCharName1-Mal'Ganis
+  2026-12-23    MonkCharName2-Aerie Peak
+  2026-12-23    MonkCharName5-Tichondrius
+  2026-12-23    MonkCharName6-Tichondrius
+  2026-12-23    RogueCharName4-Aerie Peak
+  2026-12-23    EvokerCharName1-Tichondrius
+  2026-12-24    RogueCharName7-Dalaran
+  2026-12-29    RogueCharName6-Tichondrius
+  2026-12-29    DemonHunterCharName2-Tichondrius
+
+NEVER SYNCED (15) - this report has no progress data for them:
+  Level   Character
+  80      MonkCharName14-Tichondrius
+  80      MonkCharName11-Tichondrius
+  80      MonkCharName13-Tichondrius
+  80      MonkCharName15-Tichondrius
+  80      MonkCharName12-Tichondrius
+  80      MonkCharName9-Tichondrius
+  24      DruidCharName2-Earthen Ring
+  11      RogueCharName9-Aerie Peak
+  11      RogueCharName3-Aerie Peak
+  10      RogueCharName2-Area 52
+  10      MonkCharName4-Tichondrius
+  10      RogueCharName11-Aerie Peak
+  10      PaladinCharName4-Aerie Peak
+  10      RogueCharName10-Aerie Peak
+  10      RogueCharName8-Aerie Peak
+
+##############################################################################
+# REPUTATIONS REPORT (41 characters)
+##############################################################################
+
+==============================================================================
+EXPANSION: Classic (32 tracked)
+==============================================================================
+  [MAXED: 15]
+    OK  Argent Dawn (529) -> HunterCharName1-Mal'Ganis
+    OK  Brood of Nozdormu (910) -> HunterCharName1-Mal'Ganis
+    OK  Darkspear Trolls (530) -> PaladinCharName1-Mal'Ganis, DruidCharName1-Mal'Ganis
+    OK  Darnassus (69) -> RogueCharName4-Aerie Peak
+    OK  Gelkis Clan Centaur (92) -> RogueCharName4-Aerie Peak
+    OK  Hydraxian Waterlords (749) -> HunterCharName1-Mal'Ganis
+    OK  Ironforge (47) -> RogueCharName6-Tichondrius
+    OK  Magram Clan Centaur (93) -> RogueCharName4-Aerie Peak
+    OK  Orgrimmar (76) -> PaladinCharName1-Mal'Ganis, DruidCharName1-Mal'Ganis
+    OK  Stormwind (72) -> RogueCharName7-Dalaran
+    OK  Thorium Brotherhood (59) -> PaladinCharName2-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  Thunder Bluff (81) -> PaladinCharName1-Mal'Ganis, DruidCharName1-Mal'Ganis
+    OK  Timbermaw Hold (576) -> HunterCharName1-Mal'Ganis
+    OK  Undercity (68) -> DruidCharName1-Mal'Ganis
+    OK  Zandalar Tribe (270) [Deprecated] -> HunterCharName1-Mal'Ganis
+  [INCOMPLETE: 17]
+    --> Darkmoon Faire (909, NEUTRAL) [INSANE]
+        - Revered (1420/21000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Honored (10362/12000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Honored (8407/12000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Friendly (2575/6000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Neutral (2325/3000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (575/3000): HunterCharName4-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (325/3000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+    --> Gnomeregan (54, ALLIANCE)
+        - Honored (7334/12000): RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70)
+        - Honored (5062/12000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Honored (2549/12000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+        - Honored (624/12000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Friendly (5999/6000): RogueCharName6-Tichondrius (ALLIANCE, Lvl 90)
+        - Friendly (3265/6000): MonkCharName5-Tichondrius (ALLIANCE, Lvl 19)
+        - Friendly (725/6000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (368/6000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (237/6000): DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90)
+        - Friendly (100/6000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80)
+    --> Cenarion Circle (609, NEUTRAL)
+        - Honored (5788/12000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Honored (2814/12000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Friendly (5040/6000): RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70)
+        - Friendly (2365/6000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Friendly (500/6000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Friendly (70/6000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Neutral (2000/3000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (1000/3000): DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90)
+        - Neutral (20/3000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (0/3000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+    --> Booty Bay (21, NEUTRAL) [INSANE]
+        - Friendly (5445/6000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Neutral (2340/3000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (2025/3000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Neutral (1953/3000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (1880/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Neutral (1750/3000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Neutral (1500/3000): DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90)
+        - Neutral (1380/3000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (575/3000): RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70)
+        - Neutral (500/3000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+    --> Everlook (577, NEUTRAL) [INSANE]
+        - Friendly (1972/6000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Neutral (1929/3000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (1877/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Neutral (1750/3000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Neutral (1545/3000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (1500/3000): DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90)
+        - Neutral (1262/3000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Neutral (1232/3000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (575/3000): RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70)
+    --> Gadgetzan (369, NEUTRAL) [INSANE]
+        - Friendly (1972/6000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Neutral (1931/3000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (1877/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Neutral (1750/3000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Neutral (1545/3000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (1500/3000): DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90)
+        - Neutral (1262/3000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Neutral (1232/3000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (575/3000): RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70)
+    --> Ratchet (470, NEUTRAL) [INSANE]
+        - Friendly (1972/6000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Neutral (1929/3000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (1877/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Neutral (1750/3000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Neutral (1545/3000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (1500/3000): DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90)
+        - Neutral (1262/3000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Neutral (1232/3000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (650/3000): RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70)
+    --> The Defilers (510, HORDE) [PVP-ONLY]
+        - Friendly (1125/6000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (750/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Neutral (211/3000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+    --> Frostwolf Clan (729, HORDE) [PVP/PVE-QUESTS]
+        - Neutral (2059/3000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (413/3000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (0/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+    --> The League of Arathor (509, ALLIANCE) [PVP-ONLY]
+        - Neutral (750/3000): DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90)
+    --> Warsong Outriders (889, HORDE) [PVP-ONLY]
+        - Neutral (154/3000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (70/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+    --> Ravenholdt (349, NEUTRAL) [INSANE]
+        - Neutral (140/3000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Neutral (11/3000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+    --> Silverwing Sentinels (890, ALLIANCE) [PVP-ONLY]
+        - Neutral (75/3000): RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70)
+    --> Bloodsail Buccaneers (87, NEUTRAL) [INSANE]
+        - Hated (33975/36000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Hated (33450/36000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Hated (30100/36000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+    --> Syndicate (70, NEUTRAL) [Deprecated]
+        - Hated (31950/36000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Hated (31300/36000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+    --> Wintersaber Trainers (589, ALLIANCE)
+        - (Untouched / Hidden on all characters)
+    --> Stormpike Guard (730, ALLIANCE) [PVP/PVE-QUESTS]
+        - (Untouched / Hidden on all characters)
+
+==============================================================================
+EXPANSION: TBC (22 tracked)
+==============================================================================
+  [MAXED: 5]
+    OK  Ashtongue Deathsworn (1012) -> DemonHunterCharName1-Aerie Peak, EvokerCharName1-Tichondrius
+    OK  Shattered Sun Offensive (1077) -> DruidCharName1-Mal'Ganis
+    OK  Silvermoon City (911) -> DruidCharName1-Mal'Ganis
+    OK  The Scale of the Sands (990) -> PaladinCharName1-Mal'Ganis
+    OK  The Violet Eye (967) -> DruidCharName1-Mal'Ganis
+  [INCOMPLETE: 17]
+    --> Lower City (1011, NEUTRAL)
+        - Revered (4183/21000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Honored (8163/12000): RogueCharName6-Tichondrius (ALLIANCE, Lvl 90)
+        - Friendly (3240/6000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Neutral (2971/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Neutral (2083/3000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Neutral (0/3000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+    --> Sporeggar (970, NEUTRAL)
+        - Revered (777/21000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80)
+        - Honored (1460/12000): RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70)
+        - Friendly (5885/6000): MonkCharName1-Aerie Peak (HORDE, Lvl 80)
+        - Friendly (5615/6000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Friendly (5600/6000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Friendly (4805/6000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Friendly (2075/6000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Unfriendly (837/3000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+    --> Exodar (930, ALLIANCE)
+        - Honored (9228/12000): RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70)
+        - Honored (3559/12000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+        - Honored (1968/12000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Honored (699/12000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Friendly (5999/6000): RogueCharName6-Tichondrius (ALLIANCE, Lvl 90)
+        - Friendly (3265/6000): MonkCharName5-Tichondrius (ALLIANCE, Lvl 19)
+        - Friendly (1000/6000): MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80)
+        - Friendly (725/6000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (368/6000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (237/6000): DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90)
+        - Friendly (100/6000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+    --> Thrallmar (947, HORDE)
+        - Honored (7404/12000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Honored (4550/12000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Honored (3344/12000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Honored (1426/12000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Friendly (4147/6000): MonkCharName1-Aerie Peak (HORDE, Lvl 80)
+    --> The Aldor (932, NEUTRAL)
+        - Honored (5935/12000): RogueCharName6-Tichondrius (ALLIANCE, Lvl 90)
+        - Neutral (0/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Hostile (1419/3000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+    --> The Sha'tar (935, NEUTRAL)
+        - Honored (5274/12000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80)
+        - Honored (5211/12000): RogueCharName6-Tichondrius (ALLIANCE, Lvl 90)
+        - Friendly (5923/6000): RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70)
+        - Friendly (5137/6000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Friendly (3831/6000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Friendly (3340/6000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Friendly (1524/6000): MonkCharName1-Aerie Peak (HORDE, Lvl 80)
+        - Friendly (1317/6000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Friendly (632/6000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Neutral (1772/3000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+    --> The Consortium (933, NEUTRAL)
+        - Honored (4517/12000): RogueCharName6-Tichondrius (ALLIANCE, Lvl 90)
+        - Friendly (4594/6000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Friendly (3939/6000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (1810/6000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Friendly (1735/6000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Friendly (1440/6000): RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70)
+        - Friendly (413/6000): MonkCharName1-Aerie Peak (HORDE, Lvl 80)
+        - Friendly (366/6000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Friendly (354/6000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (2997/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Neutral (2463/3000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+    --> The Mag'har (941, HORDE)
+        - Honored (3385/12000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Unfriendly (2610/3000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Unfriendly (1810/3000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Honor Hold (946, ALLIANCE)
+        - Honored (2816/12000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Honored (1581/12000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80)
+        - Honored (310/12000): RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70)
+        - Friendly (4291/6000): DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90)
+        - Friendly (4003/6000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (3913/6000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Friendly (1542/6000): RogueCharName6-Tichondrius (ALLIANCE, Lvl 90)
+    --> Cenarion Expedition (942, NEUTRAL)
+        - Honored (162/12000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Honored (117/12000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Friendly (4567/6000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (3760/6000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Friendly (2059/6000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Friendly (1936/6000): RogueCharName6-Tichondrius (ALLIANCE, Lvl 90)
+        - Friendly (1138/6000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Friendly (795/6000): RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), MonkCharName1-Aerie Peak (HORDE, Lvl 80)
+        - Friendly (685/6000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Neutral (362/3000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+    --> Keepers of Time (989, NEUTRAL)
+        - Friendly (4184/6000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Friendly (3219/6000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Friendly (1470/6000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Friendly (818/6000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Neutral (11/3000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (0/3000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName1-Aerie Peak (HORDE, Lvl 80), PriestCharName1-Aerie Peak (HORDE, Lvl 70)
+    --> Tranquillien (922, HORDE)
+        - Friendly (1500/6000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+    --> The Scryers (934, NEUTRAL)
+        - Friendly (1165/6000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (0/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Hated (25572/36000): RogueCharName6-Tichondrius (ALLIANCE, Lvl 90)
+    --> Ogri'la (1038, NEUTRAL)
+        - Neutral (2625/3000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (0/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+    --> Sha'tari Skyguard (1031, NEUTRAL)
+        - Neutral (1515/3000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (10/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Neutral (0/3000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+    --> Netherwing (1015, NEUTRAL)
+        - Neutral (850/3000): RogueCharName6-Tichondrius (ALLIANCE, Lvl 90)
+    --> Kurenai (978, ALLIANCE)
+        - (Untouched / Hidden on all characters)
+
+==============================================================================
+EXPANSION: WotLK (19 tracked)
+==============================================================================
+  [MAXED: 4]
+    OK  Alliance Vanguard (1037) -> DemonHunterCharName1-Aerie Peak
+    OK  The Ashen Verdict (1156) -> DruidCharName1-Mal'Ganis
+    OK  The Kalu'ak (1073) -> EvokerCharName1-Tichondrius
+    OK  The Sons of Hodir (1119) -> EvokerCharName1-Tichondrius
+  [INCOMPLETE: 15]
+    --> Valiance Expedition (1050, ALLIANCE)
+        - Revered (19786/21000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (4406/6000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (3634/6000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Neutral (2061/3000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Neutral (396/3000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+    --> Explorers' League (1068, ALLIANCE)
+        - Revered (19280/21000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (4406/6000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (384/6000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Neutral (2061/3000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Neutral (396/3000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (0/3000): RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70)
+    --> The Frostborn (1126, ALLIANCE)
+        - Revered (19280/21000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (4406/6000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (384/6000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Neutral (2061/3000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Neutral (396/3000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+    --> The Silver Covenant (1094, ALLIANCE)
+        - Revered (19280/21000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (4406/6000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (390/6000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Neutral (2061/3000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Neutral (396/3000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+    --> Horde Expedition (1052, HORDE)
+        - Revered (15518/21000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Revered (14329/21000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Revered (6945/21000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Honored (6102/12000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Friendly (1807/6000): HunterCharName4-Aerie Peak (HORDE, Lvl 80)
+        - Friendly (976/6000): MonkCharName1-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (0/3000): ShamanCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), MageCharName2-Tichondrius (HORDE, Lvl 80), PriestCharName3-Tichondrius (HORDE, Lvl 20), PriestCharName1-Aerie Peak (HORDE, Lvl 70)
+    --> Warsong Offensive (1085, HORDE)
+        - Revered (1175/21000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Revered (715/21000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Honored (6651/12000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Friendly (4572/6000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (2403/3000): HunterCharName4-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (1987/3000): MonkCharName1-Aerie Peak (HORDE, Lvl 80)
+    --> The Hand of Vengeance (1067, HORDE)
+        - Honored (9788/12000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Honored (9299/12000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Honored (5166/12000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Friendly (4572/6000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (2403/3000): HunterCharName4-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (1987/3000): MonkCharName1-Aerie Peak (HORDE, Lvl 80)
+    --> The Taunka (1064, HORDE)
+        - Honored (9461/12000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Honored (8665/12000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Honored (5166/12000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Friendly (4572/6000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (2403/3000): HunterCharName4-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (1987/3000): MonkCharName1-Aerie Peak (HORDE, Lvl 80)
+    --> Argent Crusade (1106, NEUTRAL)
+        - Honored (8706/12000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Friendly (5501/6000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (1755/3000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Neutral (1538/3000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (39/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Neutral (32/3000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Neutral (0/3000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80)
+    --> The Sunreavers (1124, HORDE)
+        - Honored (8672/12000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Honored (7218/12000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (2403/3000): HunterCharName4-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (1987/3000): MonkCharName1-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (1072/3000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (0/3000): ShamanCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), MageCharName2-Tichondrius (HORDE, Lvl 80), PriestCharName3-Tichondrius (HORDE, Lvl 20), PriestCharName1-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Knights of the Ebon Blade (1098, NEUTRAL)
+        - Honored (6500/12000): DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80)
+        - Friendly (737/6000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Neutral (0/3000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+    --> Kirin Tor (1090, NEUTRAL)
+        - Friendly (5775/6000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Friendly (3623/6000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Neutral (2957/3000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Neutral (2802/3000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (1993/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Neutral (1859/3000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Neutral (1462/3000): DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90)
+        - Neutral (1365/3000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (975/3000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (585/3000): HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+        - Neutral (97/3000): PaladinCharName3-Tichondrius (HORDE, Lvl 81)
+        - Neutral (0/3000): WarlockCharName1-Tichondrius (HORDE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), RogueCharName5-Tichondrius (HORDE, Lvl 80)
+    --> The Wyrmrest Accord (1091, NEUTRAL)
+        - Friendly (250/6000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Friendly (120/6000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (2993/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Neutral (1820/3000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Neutral (1072/3000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (650/3000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (487/3000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Neutral (0/3000): RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70)
+    --> Frenzyheart Tribe (1104, NEUTRAL)
+        - (Untouched / Hidden on all characters)
+    --> The Oracles (1105, NEUTRAL)
+        - (Untouched / Hidden on all characters)
+
+==============================================================================
+EXPANSION: Cata (12 tracked)
+==============================================================================
+  [MAXED: 3]
+    OK  Avengers of Hyjal (1204) -> PaladinCharName1-Mal'Ganis
+    OK  Bilgewater Cartel (1133) -> PaladinCharName1-Mal'Ganis, DruidCharName1-Mal'Ganis
+    OK  Guild Reputation (1168) -> HunterCharName4-Aerie Peak, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, PaladinCharName2-Aerie Peak, MonkCharName1-Aerie Peak, WarriorCharName1-Aerie Peak, DruidCharName1-Mal'Ganis, DruidCharName3-Aerie Peak, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+  [INCOMPLETE: 9]
+    --> Guardians of Hyjal (1158, NEUTRAL)
+        - Revered (8300/21000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Friendly (3880/6000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Neutral (451/3000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (0/3000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Gilneas (1134, ALLIANCE)
+        - Honored (8410/12000): MonkCharName5-Tichondrius (ALLIANCE, Lvl 19)
+        - Honored (2949/12000): RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70)
+        - Honored (1318/12000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (5999/6000): RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Friendly (5725/6000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Friendly (625/6000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (0/6000): MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (268/3000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (137/3000): DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90)
+        - Neutral (0/3000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80)
+    --> The Earthen Ring (1135, NEUTRAL)
+        - Friendly (1140/6000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Friendly (872/6000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Friendly (844/6000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Neutral (1775/3000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Neutral (750/3000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (0/3000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+    --> Dragonmaw Clan (1172, HORDE)
+        - Neutral (2750/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (0/3000): MonkCharName16-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Ramkahen (1173, NEUTRAL)
+        - Neutral (2200/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Neutral (2090/3000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (2000/3000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Neutral (1000/3000): HunterCharName4-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (0/3000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+    --> Hellscream's Reach (1178, HORDE) [PVP/PVE-QUESTS]
+        - Neutral (250/3000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Therazane (1171, NEUTRAL)
+        - Hated (0/36000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+    --> Wildhammer Clan (1174, ALLIANCE)
+        - (Untouched / Hidden on all characters)
+    --> Baradin's Wardens (1177, ALLIANCE) [PVP/PVE-QUESTS]
+        - (Untouched / Hidden on all characters)
+
+==============================================================================
+EXPANSION: MoP (33 tracked)
+==============================================================================
+  [MAXED: 16]
+    OK  Chee Chee (Tillers) (1277) -> DruidCharName1-Mal'Ganis
+    OK  Ella (Tillers) (1275) -> DruidCharName1-Mal'Ganis
+    OK  Forest Hozen (1228) -> MonkCharName1-Aerie Peak, PaladinCharName1-Mal'Ganis, DruidCharName1-Mal'Ganis
+    OK  Gina Mudclaw (Tillers) (1281) -> DruidCharName1-Mal'Ganis
+    OK  Golden Lotus (1269) -> DruidCharName1-Mal'Ganis
+    OK  Haohan Mudclaw (Tillers) (1279) -> DruidCharName1-Mal'Ganis
+    OK  Huojin Pandaren (1352) -> DruidCharName1-Mal'Ganis
+    OK  Jogu the Drunk (Tillers) (1273) -> DruidCharName1-Mal'Ganis
+    OK  Order of the Cloud Serpent (1271) -> PaladinCharName1-Mal'Ganis, DruidCharName1-Mal'Ganis
+    OK  Shado-Pan (1270) -> DruidCharName1-Mal'Ganis
+    OK  Sunreaver Onslaught (1388) -> DruidCharName1-Mal'Ganis
+    OK  The August Celestials (1341) -> DruidCharName1-Mal'Ganis
+    OK  The Black Prince (1359) -> PaladinCharName1-Mal'Ganis, DruidCharName1-Mal'Ganis
+    OK  The Lorewalkers (1345) -> DruidCharName1-Mal'Ganis
+    OK  The Tillers (1272) -> PaladinCharName1-Mal'Ganis, DruidCharName1-Mal'Ganis
+    OK  Tina Mudclaw (Tillers) (1280) -> DruidCharName1-Mal'Ganis
+  [INCOMPLETE: 17]
+    --> Brawl'gar Arena (Season 1) (1374, HORDE) [Deprecated]
+        - Rank 8 (0/1000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+    --> Shado-Pan Assault (1435, NEUTRAL)
+        - Revered (15212/21000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Revered (9066/21000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Honored (8999/12000): PriestCharName1-Aerie Peak (HORDE, Lvl 70)
+        - Honored (5279/12000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Honored (1080/12000): ShamanCharName1-Aerie Peak (HORDE, Lvl 80)
+        - Friendly (1299/6000): MonkCharName1-Aerie Peak (HORDE, Lvl 80)
+    --> The Klaxxi (1337, NEUTRAL)
+        - Revered (11115/21000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (0/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Emperor Shaohao (1492, NEUTRAL)
+        - Revered (620/21000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (1485/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Neutral (1000/3000): ShamanCharName1-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (840/3000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+        - Neutral (165/3000): MonkCharName1-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (112/3000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (30/3000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+    --> Shang Xi's Academy (1216, NEUTRAL) [Deprecated]
+        - Honored (8500/12000): MonkCharName2-Aerie Peak (HORDE, Lvl 19)
+        - Friendly (0/6000): MonkCharName7-Tichondrius (HORDE, Lvl 82), PriestCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName2-Tichondrius (HORDE, Lvl 80)
+    --> Dominance Offensive (1375, HORDE)
+        - Honored (8095/12000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (1045/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+    --> Tushui Pandaren (1353, ALLIANCE)
+        - Friendly (5999/6000): RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Friendly (5900/6000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Friendly (3165/6000): MonkCharName5-Tichondrius (ALLIANCE, Lvl 19)
+        - Friendly (625/6000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (368/6000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (237/6000): DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90)
+        - Friendly (100/6000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80)
+        - Friendly (0/6000): MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+    --> Old Hillpaw (Tillers) (1276, NEUTRAL)
+        - Good Friend (3998/8400): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+    --> The Anglers (1302, NEUTRAL)
+        - Friendly (2390/6000): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Neutral (0/3000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+    --> Farmer Fung (Tillers) (1283, NEUTRAL)
+        - Friend (7360/8400): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Acquaintance (6600/8400): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+    --> Sho (Tillers) (1278, NEUTRAL)
+        - Friend (1915/8400): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+    --> Fish Fellreed (Tillers) (1282, NEUTRAL)
+        - Friend (144/8400): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+        - Stranger (2540/8400): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+    --> Nat Pagle (1358, NEUTRAL)
+        - Pal (840/8400): DruidCharName1-Mal'Ganis (HORDE, Lvl 48)
+    --> Pearlfin Jinyu (1242, ALLIANCE)
+        - (Untouched / Hidden on all characters)
+    --> Operation: Shieldwall (1376, ALLIANCE)
+        - (Untouched / Hidden on all characters)
+    --> Kirin Tor Offensive (1387, ALLIANCE)
+        - (Untouched / Hidden on all characters)
+    --> Bizmo's Brawlpub (Season 1) (1419, ALLIANCE) [Deprecated]
+        - (Untouched / Hidden on all characters)
+
+==============================================================================
+EXPANSION: WoD (19 tracked)
+==============================================================================
+  [MAXED: 3]
+    OK  Arakkoa Outcasts (1515) -> PaladinCharName1-Mal'Ganis
+    OK  Frostwolf Orcs (1445) -> PaladinCharName1-Mal'Ganis
+    OK  Steamwheedle Preservation Society (1711) -> PaladinCharName1-Mal'Ganis
+  [INCOMPLETE: 16]
+    --> Vol'jin's Headhunters (1848, HORDE)
+        - Revered (20640/21000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Friendly (3200/6000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Vol'jin's Spear (1681, HORDE) [PVP-ONLY]
+        - Revered (6104/21000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+    --> Laughing Skull Orcs (1708, HORDE)
+        - Revered (4107/21000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+    --> Order of the Awakened (1849, NEUTRAL)
+        - Revered (2400/21000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+        - Neutral (1500/3000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> The Saberstalkers (1850, NEUTRAL)
+        - Revered (2400/21000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+    --> Council of Exarchs (1731, ALLIANCE)
+        - Friendly (3250/6000): RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Friendly (250/6000): DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90)
+    --> Brawl'gar Arena (Season 2) (1690, HORDE) [Deprecated]
+        - Rank 5 (0/1000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+    --> Vivianne (Bodyguard) (1739, HORDE)
+        - Trusted Bodyguard (6688/10000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+    --> Tormmok (Bodyguard) (1737, NEUTRAL)
+        - Bodyguard (610/10000): PaladinCharName1-Mal'Ganis (HORDE, Lvl 45)
+    --> Sha'tari Defense (1710, ALLIANCE)
+        - (Untouched / Hidden on all characters)
+    --> Hand of the Prophet (1847, ALLIANCE)
+        - (Untouched / Hidden on all characters)
+    --> Wrynn's Vanguard (1682, ALLIANCE) [PVP-ONLY]
+        - (Untouched / Hidden on all characters)
+    --> Bizmo's Brawlpub (Season 2) (1691, ALLIANCE) [Deprecated]
+        - (Untouched / Hidden on all characters)
+    --> Delvar Ironfist (Bodyguard) (1733, ALLIANCE)
+        - (Untouched / Hidden on all characters)
+    --> Defender Illona (Bodyguard) (1738, ALLIANCE)
+        - (Untouched / Hidden on all characters)
+    --> Aeda Brightdawn (Bodyguard) (1740, HORDE)
+        - (Untouched / Hidden on all characters)
+
+==============================================================================
+EXPANSION: Legion (18 tracked)
+==============================================================================
+  [MAXED: 10]
+    OK  Argussian Reach (2170) -> WarriorCharName2-Tichondrius, WarlockCharName1-Tichondrius, HunterCharName5-Tichondrius, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, DruidCharName1-Mal'Ganis, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  Armies of Legionfall (2045) -> WarriorCharName2-Tichondrius, WarlockCharName1-Tichondrius, HunterCharName5-Tichondrius, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, DruidCharName1-Mal'Ganis, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  Army of the Light (2165) -> WarriorCharName2-Tichondrius, WarlockCharName1-Tichondrius, HunterCharName5-Tichondrius, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, DruidCharName1-Mal'Ganis, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  Chromie (2135) -> WarriorCharName2-Tichondrius, WarlockCharName1-Tichondrius, HunterCharName5-Tichondrius, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, DruidCharName1-Mal'Ganis, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  Court of Farondis (1900) -> WarriorCharName2-Tichondrius, WarlockCharName1-Tichondrius, HunterCharName5-Tichondrius, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, DruidCharName1-Mal'Ganis, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  Dreamweavers (1883) -> WarriorCharName2-Tichondrius, WarlockCharName1-Tichondrius, HunterCharName5-Tichondrius, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, DruidCharName1-Mal'Ganis, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  Highmountain Tribe (1828) -> WarriorCharName2-Tichondrius, WarlockCharName1-Tichondrius, HunterCharName5-Tichondrius, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, DruidCharName1-Mal'Ganis, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  The Nightfallen (1859) -> WarriorCharName2-Tichondrius, WarlockCharName1-Tichondrius, HunterCharName5-Tichondrius, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, DruidCharName1-Mal'Ganis, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  The Wardens (1894) -> WarriorCharName2-Tichondrius, WarlockCharName1-Tichondrius, HunterCharName5-Tichondrius, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, DruidCharName1-Mal'Ganis, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  Valarjar (1948) -> WarriorCharName2-Tichondrius, WarlockCharName1-Tichondrius, HunterCharName5-Tichondrius, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, DruidCharName1-Mal'Ganis, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+  [INCOMPLETE: 8]
+    --> Conjurer Margoss (1975, NEUTRAL)
+        - Stranger (250/8400): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), ShamanCharName2-Tichondrius (HORDE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Ilyssia of the Waters (2097, NEUTRAL)
+        - (Untouched / Hidden on all characters)
+    --> Keeper Raynae (2098, NEUTRAL)
+        - (Untouched / Hidden on all characters)
+    --> Akule Riverhorn (2099, NEUTRAL)
+        - (Untouched / Hidden on all characters)
+    --> Corbyn (2100, NEUTRAL)
+        - (Untouched / Hidden on all characters)
+    --> Sha'leth (2101, NEUTRAL)
+        - (Untouched / Hidden on all characters)
+    --> Impus (2102, NEUTRAL)
+        - (Untouched / Hidden on all characters)
+    --> Talon's Vengeance (2018, NEUTRAL) [PVP-ONLY]
+        - (Untouched / Hidden on all characters)
+
+==============================================================================
+EXPANSION: BfA (17 tracked)
+==============================================================================
+  [INCOMPLETE: 17]
+    --> 7th Legion (2159, ALLIANCE)
+        - Revered (17037/21000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Revered (15537/21000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+        - Friendly (0/6000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+    --> Proudmoore Admiralty (2160, ALLIANCE)
+        - Revered (11312/21000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90)
+        - Revered (2312/21000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Revered (387/21000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+        - Honored (685/12000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+    --> Order of Embers (2161, ALLIANCE)
+        - Revered (2927/21000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (0/3000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+    --> Champions of Azeroth (2164, NEUTRAL)
+        - Revered (2212/21000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), ShamanCharName2-Tichondrius (HORDE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+        - Revered (1087/21000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (1500/3000): ShamanCharName1-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (1000/3000): MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Neutral (0/3000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Tortollan Seekers (2163, NEUTRAL)
+        - Revered (1912/21000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), ShamanCharName2-Tichondrius (HORDE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+        - Revered (1562/21000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+    --> Storm's Wake (2162, ALLIANCE)
+        - Revered (727/21000): RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46)
+        - Revered (607/21000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80)
+        - Revered (532/21000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+    --> Rustbolt Resistance (2391, NEUTRAL)
+        - Honored (10215/12000): RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70)
+        - Honored (1215/12000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), ShamanCharName2-Tichondrius (HORDE, Lvl 80), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+    --> Waveblade Ankoan (2400, ALLIANCE)
+        - Honored (3862/12000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+    --> Voldunai (2158, HORDE)
+        - Honored (3185/12000): MageCharName1-Mal'Ganis (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10)
+        - Honored (0/12000): HunterCharName6-Aerie Peak (HORDE, Lvl 20), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName3-Tichondrius (HORDE, Lvl 20)
+        - Friendly (185/6000): WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), ShamanCharName2-Tichondrius (HORDE, Lvl 80), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+        - Neutral (15/3000): ShamanCharName1-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (10/3000): HunterCharName4-Aerie Peak (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), MonkCharName1-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (0/3000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Zandalari Empire (2103, HORDE)
+        - Honored (495/12000): PaladinCharName3-Tichondrius (HORDE, Lvl 81)
+        - Honored (10/12000): MonkCharName1-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (495/3000): WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), ShamanCharName2-Tichondrius (HORDE, Lvl 80), MageCharName1-Mal'Ganis (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+        - Neutral (180/3000): ShamanCharName1-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (120/3000): HunterCharName4-Aerie Peak (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80)
+        - Neutral (110/3000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Uldum Accord (2417, NEUTRAL)
+        - Friendly (375/6000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), ShamanCharName2-Tichondrius (HORDE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+    --> The Honorbound (2157, HORDE)
+        - Friendly (112/6000): WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), ShamanCharName2-Tichondrius (HORDE, Lvl 80), MageCharName1-Mal'Ganis (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+    --> Rajani (2415, NEUTRAL)
+        - Neutral (2950/3000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), ShamanCharName2-Tichondrius (HORDE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+    --> The Unshackled (2373, HORDE)
+        - Neutral (225/3000): WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), ShamanCharName2-Tichondrius (HORDE, Lvl 80), MageCharName1-Mal'Ganis (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+    --> Talanji's Expedition (2156, HORDE)
+        - Neutral (20/3000): WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), ShamanCharName2-Tichondrius (HORDE, Lvl 80), MageCharName1-Mal'Ganis (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+        - Neutral (15/3000): ShamanCharName1-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (10/3000): HunterCharName4-Aerie Peak (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), MonkCharName1-Aerie Peak (HORDE, Lvl 80)
+        - Neutral (0/3000): HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Brawl'gar Arena (BfA) (2376, HORDE) [Deprecated]
+        - Rank 1 (0/300): WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), ShamanCharName2-Tichondrius (HORDE, Lvl 80), MageCharName1-Mal'Ganis (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+    --> Honeyback Hive (2395, ALLIANCE)
+        - (Untouched / Hidden on all characters)
+
+==============================================================================
+EXPANSION: SL (13 tracked)
+==============================================================================
+  [INCOMPLETE: 13]
+    --> The Enlightened (2478, NEUTRAL)
+        - Revered (5980/21000): HunterCharName2-Mal'Ganis (HORDE, Lvl 12), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+        - Revered (4220/21000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), ShamanCharName2-Tichondrius (HORDE, Lvl 80), MageCharName1-Mal'Ganis (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName2-Tichondrius (HORDE, Lvl 80)
+        - Revered (2670/21000): MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName5-Tichondrius (ALLIANCE, Lvl 19), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName7-Tichondrius (HORDE, Lvl 82), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName1-Aerie Peak (HORDE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), PriestCharName3-Tichondrius (HORDE, Lvl 20), RogueCharName5-Tichondrius (HORDE, Lvl 80), PriestCharName1-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> The Wild Hunt (2465, NEUTRAL)
+        - Revered (2687/21000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName5-Tichondrius (ALLIANCE, Lvl 19), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), ShamanCharName2-Tichondrius (HORDE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName7-Tichondrius (HORDE, Lvl 82), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), MonkCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), PriestCharName3-Tichondrius (HORDE, Lvl 20), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName5-Tichondrius (HORDE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Death's Advance (2470, NEUTRAL)
+        - Revered (550/21000): HunterCharName2-Mal'Ganis (HORDE, Lvl 12), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Honored (10750/12000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName5-Tichondrius (ALLIANCE, Lvl 19), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), ShamanCharName2-Tichondrius (HORDE, Lvl 80), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName7-Tichondrius (HORDE, Lvl 82), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), MageCharName1-Mal'Ganis (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), MonkCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), PriestCharName3-Tichondrius (HORDE, Lvl 20), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName5-Tichondrius (HORDE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName2-Tichondrius (HORDE, Lvl 80), HunterCharName3-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> The Undying Army (2410, NEUTRAL)
+        - Honored (4940/12000): HunterCharName2-Mal'Ganis (HORDE, Lvl 12), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+        - Honored (4815/12000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName5-Tichondrius (ALLIANCE, Lvl 19), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), ShamanCharName2-Tichondrius (HORDE, Lvl 80), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName7-Tichondrius (HORDE, Lvl 82), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), MageCharName1-Mal'Ganis (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), MonkCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), PriestCharName3-Tichondrius (HORDE, Lvl 20), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName5-Tichondrius (HORDE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName2-Tichondrius (HORDE, Lvl 80), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> The Ascended (2407, NEUTRAL)
+        - Honored (2537/12000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName5-Tichondrius (ALLIANCE, Lvl 19), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), ShamanCharName2-Tichondrius (HORDE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName7-Tichondrius (HORDE, Lvl 82), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), MonkCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), PriestCharName3-Tichondrius (HORDE, Lvl 20), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName5-Tichondrius (HORDE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Court of Harvesters (2413, NEUTRAL)
+        - Honored (200/12000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName5-Tichondrius (ALLIANCE, Lvl 19), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), ShamanCharName2-Tichondrius (HORDE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName7-Tichondrius (HORDE, Lvl 82), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), MonkCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), PriestCharName3-Tichondrius (HORDE, Lvl 20), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName5-Tichondrius (HORDE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> The Avowed (2439, NEUTRAL)
+        - Neutral (100/3000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName5-Tichondrius (ALLIANCE, Lvl 19), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), ShamanCharName2-Tichondrius (HORDE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName7-Tichondrius (HORDE, Lvl 82), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), MonkCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), PriestCharName3-Tichondrius (HORDE, Lvl 20), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName5-Tichondrius (HORDE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Ve'nari (2432, NEUTRAL)
+        - Tentative (4975/7000): HunterCharName2-Mal'Ganis (HORDE, Lvl 12), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+        - Tentative (4655/7000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName5-Tichondrius (ALLIANCE, Lvl 19), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), ShamanCharName2-Tichondrius (HORDE, Lvl 80), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName7-Tichondrius (HORDE, Lvl 82), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), MageCharName1-Mal'Ganis (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), MonkCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), PriestCharName3-Tichondrius (HORDE, Lvl 20), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName5-Tichondrius (HORDE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName2-Tichondrius (HORDE, Lvl 80), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> The Archivists' Codex (2472, NEUTRAL)
+        - Tier 1 (2291/3000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName5-Tichondrius (ALLIANCE, Lvl 19), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), ShamanCharName2-Tichondrius (HORDE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName7-Tichondrius (HORDE, Lvl 82), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), MonkCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), PriestCharName3-Tichondrius (HORDE, Lvl 20), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName5-Tichondrius (HORDE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Court of Night (2464, NEUTRAL) [WB]
+        - Neutral (550/3000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName5-Tichondrius (ALLIANCE, Lvl 19), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), ShamanCharName2-Tichondrius (HORDE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName7-Tichondrius (HORDE, Lvl 82), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), MonkCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), PriestCharName3-Tichondrius (HORDE, Lvl 20), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName5-Tichondrius (HORDE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> The Ember Court (2445, NEUTRAL)
+        - (Untouched / Hidden on all characters)
+    --> Stitchmasters (2462, NEUTRAL)
+        - (Untouched / Hidden on all characters)
+    --> Marasmius (2463, NEUTRAL)
+        - (Untouched / Hidden on all characters)
+
+==============================================================================
+EXPANSION: DF (16 tracked)
+==============================================================================
+  [MAXED: 11]
+    OK  Artisan's Consortium (2544) -> All 41 characters
+    OK  Dragonscale Expedition (2507) [WB] -> All 41 characters
+    OK  Dream Wardens (2574) [WB] -> All 41 characters
+    OK  Iskaara Tuskarr (2511) [WB] -> All 41 characters
+    OK  Loamm Niffen (2564) [WB] -> All 41 characters
+    OK  Maruuk Centaur (2503) [WB] -> All 41 characters
+    OK  Sabellian (2518) [WB] -> All 41 characters
+    OK  Soridormi (2553) [WB] -> All 41 characters
+    OK  Valdrakken Accord (2510) [WB] -> All 41 characters
+    OK  Winterpelt Furbolg (2526) -> EvokerCharName1-Tichondrius
+    OK  Wrathion (2517) [WB] -> All 41 characters
+  [INCOMPLETE: 5]
+    --> Dark Talons (2523, HORDE)
+        - Honored (6897/12000): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Neutral (0/3000): HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+    --> Obsidian Warders (2524, ALLIANCE)
+        - Friendly (425/6000): PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (1350/3000): WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70)
+        - Neutral (1250/3000): DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+        - Neutral (250/3000): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80)
+    --> Cobalt Assembly (2550, NEUTRAL)
+        - High (465/6400): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName5-Tichondrius (ALLIANCE, Lvl 19), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), ShamanCharName2-Tichondrius (HORDE, Lvl 80), HunterCharName6-Aerie Peak (HORDE, Lvl 20), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName7-Tichondrius (HORDE, Lvl 82), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), MonkCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), PriestCharName3-Tichondrius (HORDE, Lvl 20), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName5-Tichondrius (HORDE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Azerothian Archives (2615, NEUTRAL) [WB]
+        - Graduate (3125/10500): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName5-Tichondrius (ALLIANCE, Lvl 19), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), ShamanCharName2-Tichondrius (HORDE, Lvl 80), HunterCharName6-Aerie Peak (HORDE, Lvl 20), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName7-Tichondrius (HORDE, Lvl 82), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), MonkCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), PriestCharName3-Tichondrius (HORDE, Lvl 20), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName5-Tichondrius (HORDE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Glimmerogg Racer (2568, NEUTRAL)
+        - Aspirational (100/700): EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+
+==============================================================================
+EXPANSION: TWW (18 tracked)
+==============================================================================
+  [MAXED: 14]
+    OK  Brann Bronzebeard (2640) [WB] -> WarriorCharName2-Tichondrius, ShamanCharName1-Aerie Peak, WarlockCharName1-Tichondrius, HunterCharName4-Aerie Peak, HunterCharName5-Tichondrius, MonkCharName2-Aerie Peak, MonkCharName5-Tichondrius, HunterCharName2-Mal'Ganis, MonkCharName6-Tichondrius, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DeathKnightCharName1-Aerie Peak, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, MonkCharName3-Aerie Peak, MonkCharName7-Tichondrius, MonkCharName8-Tichondrius, MonkCharName10-Tichondrius, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, MageCharName2-Tichondrius, PaladinCharName2-Aerie Peak, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, MonkCharName1-Aerie Peak, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, WarriorCharName1-Aerie Peak, PaladinCharName1-Mal'Ganis, PriestCharName3-Tichondrius, DruidCharName1-Mal'Ganis, DruidCharName3-Aerie Peak, RogueCharName5-Tichondrius, PaladinCharName3-Tichondrius, PriestCharName1-Aerie Peak, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  Council of Dornogal (2590) [WB] -> WarriorCharName2-Tichondrius, ShamanCharName1-Aerie Peak, WarlockCharName1-Tichondrius, HunterCharName4-Aerie Peak, HunterCharName5-Tichondrius, MonkCharName2-Aerie Peak, MonkCharName5-Tichondrius, HunterCharName2-Mal'Ganis, MonkCharName6-Tichondrius, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DeathKnightCharName1-Aerie Peak, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, MonkCharName3-Aerie Peak, MonkCharName7-Tichondrius, MonkCharName8-Tichondrius, MonkCharName10-Tichondrius, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, MageCharName2-Tichondrius, PaladinCharName2-Aerie Peak, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, MonkCharName1-Aerie Peak, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, WarriorCharName1-Aerie Peak, PaladinCharName1-Mal'Ganis, PriestCharName3-Tichondrius, DruidCharName1-Mal'Ganis, DruidCharName3-Aerie Peak, RogueCharName5-Tichondrius, PaladinCharName3-Tichondrius, PriestCharName1-Aerie Peak, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  Darkfuse Solutions (2669) [WB] -> WarriorCharName2-Tichondrius, ShamanCharName1-Aerie Peak, WarlockCharName1-Tichondrius, HunterCharName4-Aerie Peak, HunterCharName5-Tichondrius, MonkCharName2-Aerie Peak, MonkCharName5-Tichondrius, HunterCharName2-Mal'Ganis, MonkCharName6-Tichondrius, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DeathKnightCharName1-Aerie Peak, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, MonkCharName3-Aerie Peak, MonkCharName7-Tichondrius, MonkCharName8-Tichondrius, MonkCharName10-Tichondrius, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, MageCharName2-Tichondrius, PaladinCharName2-Aerie Peak, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, MonkCharName1-Aerie Peak, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, WarriorCharName1-Aerie Peak, PaladinCharName1-Mal'Ganis, PriestCharName3-Tichondrius, DruidCharName1-Mal'Ganis, DruidCharName3-Aerie Peak, RogueCharName5-Tichondrius, PaladinCharName3-Tichondrius, PriestCharName1-Aerie Peak, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  Flame's Radiance (2688) [WB] -> WarriorCharName2-Tichondrius, ShamanCharName1-Aerie Peak, WarlockCharName1-Tichondrius, HunterCharName4-Aerie Peak, HunterCharName5-Tichondrius, MonkCharName2-Aerie Peak, MonkCharName5-Tichondrius, HunterCharName2-Mal'Ganis, MonkCharName6-Tichondrius, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DeathKnightCharName1-Aerie Peak, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, MonkCharName3-Aerie Peak, MonkCharName7-Tichondrius, MonkCharName8-Tichondrius, MonkCharName10-Tichondrius, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, MageCharName2-Tichondrius, PaladinCharName2-Aerie Peak, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, MonkCharName1-Aerie Peak, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, WarriorCharName1-Aerie Peak, PaladinCharName1-Mal'Ganis, PriestCharName3-Tichondrius, DruidCharName1-Mal'Ganis, DruidCharName3-Aerie Peak, RogueCharName5-Tichondrius, PaladinCharName3-Tichondrius, PriestCharName1-Aerie Peak, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  Gallagio Loyalty Rewards Club (2685) [WB] -> WarriorCharName2-Tichondrius, ShamanCharName1-Aerie Peak, WarlockCharName1-Tichondrius, HunterCharName4-Aerie Peak, HunterCharName5-Tichondrius, MonkCharName2-Aerie Peak, MonkCharName5-Tichondrius, HunterCharName2-Mal'Ganis, MonkCharName6-Tichondrius, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DeathKnightCharName1-Aerie Peak, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, MonkCharName3-Aerie Peak, MonkCharName7-Tichondrius, MonkCharName8-Tichondrius, MonkCharName10-Tichondrius, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, MageCharName2-Tichondrius, PaladinCharName2-Aerie Peak, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, MonkCharName1-Aerie Peak, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, WarriorCharName1-Aerie Peak, PaladinCharName1-Mal'Ganis, PriestCharName3-Tichondrius, DruidCharName1-Mal'Ganis, DruidCharName3-Aerie Peak, RogueCharName5-Tichondrius, PaladinCharName3-Tichondrius, PriestCharName1-Aerie Peak, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  Hallowfall Arathi (2570) [WB] -> WarriorCharName2-Tichondrius, ShamanCharName1-Aerie Peak, WarlockCharName1-Tichondrius, HunterCharName4-Aerie Peak, HunterCharName5-Tichondrius, MonkCharName2-Aerie Peak, MonkCharName5-Tichondrius, HunterCharName2-Mal'Ganis, MonkCharName6-Tichondrius, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DeathKnightCharName1-Aerie Peak, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, MonkCharName3-Aerie Peak, MonkCharName7-Tichondrius, MonkCharName8-Tichondrius, MonkCharName10-Tichondrius, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, MageCharName2-Tichondrius, PaladinCharName2-Aerie Peak, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, MonkCharName1-Aerie Peak, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, WarriorCharName1-Aerie Peak, PaladinCharName1-Mal'Ganis, PriestCharName3-Tichondrius, DruidCharName1-Mal'Ganis, DruidCharName3-Aerie Peak, RogueCharName5-Tichondrius, PaladinCharName3-Tichondrius, PriestCharName1-Aerie Peak, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  Manaforge Vandals (2736) [WB] -> WarriorCharName2-Tichondrius, ShamanCharName1-Aerie Peak, WarlockCharName1-Tichondrius, HunterCharName4-Aerie Peak, HunterCharName5-Tichondrius, MonkCharName2-Aerie Peak, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, MonkCharName3-Aerie Peak, MonkCharName7-Tichondrius, MonkCharName8-Tichondrius, MonkCharName10-Tichondrius, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, PriestCharName3-Tichondrius, DruidCharName1-Mal'Ganis, DruidCharName3-Aerie Peak, RogueCharName5-Tichondrius, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  The Assembly of the Deeps (2594) [WB] -> WarriorCharName2-Tichondrius, ShamanCharName1-Aerie Peak, WarlockCharName1-Tichondrius, HunterCharName4-Aerie Peak, HunterCharName5-Tichondrius, MonkCharName2-Aerie Peak, MonkCharName5-Tichondrius, HunterCharName2-Mal'Ganis, MonkCharName6-Tichondrius, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DeathKnightCharName1-Aerie Peak, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, MonkCharName3-Aerie Peak, MonkCharName7-Tichondrius, MonkCharName8-Tichondrius, MonkCharName10-Tichondrius, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, MageCharName2-Tichondrius, PaladinCharName2-Aerie Peak, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, MonkCharName1-Aerie Peak, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, WarriorCharName1-Aerie Peak, PaladinCharName1-Mal'Ganis, PriestCharName3-Tichondrius, DruidCharName1-Mal'Ganis, DruidCharName3-Aerie Peak, RogueCharName5-Tichondrius, PaladinCharName3-Tichondrius, PriestCharName1-Aerie Peak, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  The Cartels of Undermine (2653) [WB] -> WarriorCharName2-Tichondrius, ShamanCharName1-Aerie Peak, WarlockCharName1-Tichondrius, HunterCharName4-Aerie Peak, HunterCharName5-Tichondrius, MonkCharName2-Aerie Peak, MonkCharName5-Tichondrius, HunterCharName2-Mal'Ganis, MonkCharName6-Tichondrius, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DeathKnightCharName1-Aerie Peak, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, MonkCharName3-Aerie Peak, MonkCharName7-Tichondrius, MonkCharName8-Tichondrius, MonkCharName10-Tichondrius, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, MageCharName2-Tichondrius, PaladinCharName2-Aerie Peak, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, MonkCharName1-Aerie Peak, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, WarriorCharName1-Aerie Peak, PaladinCharName1-Mal'Ganis, PriestCharName3-Tichondrius, DruidCharName1-Mal'Ganis, DruidCharName3-Aerie Peak, RogueCharName5-Tichondrius, PaladinCharName3-Tichondrius, PriestCharName1-Aerie Peak, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  The General (2605) [WB] -> All 41 characters
+    OK  The K'aresh Trust (2658) [WB] -> WarriorCharName2-Tichondrius, ShamanCharName1-Aerie Peak, WarlockCharName1-Tichondrius, HunterCharName4-Aerie Peak, HunterCharName5-Tichondrius, MonkCharName2-Aerie Peak, MonkCharName5-Tichondrius, HunterCharName2-Mal'Ganis, MonkCharName6-Tichondrius, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DeathKnightCharName1-Aerie Peak, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, MonkCharName3-Aerie Peak, MonkCharName7-Tichondrius, MonkCharName8-Tichondrius, MonkCharName10-Tichondrius, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, MageCharName2-Tichondrius, PaladinCharName2-Aerie Peak, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, MonkCharName1-Aerie Peak, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, WarriorCharName1-Aerie Peak, PaladinCharName1-Mal'Ganis, PriestCharName3-Tichondrius, DruidCharName1-Mal'Ganis, DruidCharName3-Aerie Peak, RogueCharName5-Tichondrius, PaladinCharName3-Tichondrius, PriestCharName1-Aerie Peak, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  The Severed Threads (2600) [WB] -> WarriorCharName2-Tichondrius, ShamanCharName1-Aerie Peak, WarlockCharName1-Tichondrius, HunterCharName4-Aerie Peak, HunterCharName5-Tichondrius, MonkCharName2-Aerie Peak, MonkCharName5-Tichondrius, HunterCharName2-Mal'Ganis, MonkCharName6-Tichondrius, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DeathKnightCharName1-Aerie Peak, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, MonkCharName3-Aerie Peak, MonkCharName7-Tichondrius, MonkCharName8-Tichondrius, MonkCharName10-Tichondrius, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, MageCharName2-Tichondrius, PaladinCharName2-Aerie Peak, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, MonkCharName1-Aerie Peak, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, WarriorCharName1-Aerie Peak, PaladinCharName1-Mal'Ganis, PriestCharName3-Tichondrius, DruidCharName1-Mal'Ganis, DruidCharName3-Aerie Peak, RogueCharName5-Tichondrius, PaladinCharName3-Tichondrius, PriestCharName1-Aerie Peak, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, HunterCharName1-Mal'Ganis
+    OK  The Vizier (2607) [WB] -> All 41 characters
+    OK  The Weaver (2601) [WB] -> All 41 characters
+  [INCOMPLETE: 4]
+    --> Bilgewater Cartel (Undermine) (2673, NEUTRAL) [WB]
+        - Revered (14750/21000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName5-Tichondrius (ALLIANCE, Lvl 19), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), ShamanCharName2-Tichondrius (HORDE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName7-Tichondrius (HORDE, Lvl 82), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), MonkCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), PriestCharName3-Tichondrius (HORDE, Lvl 20), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName5-Tichondrius (HORDE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Venture Company (Undermine) (2671, NEUTRAL) [WB]
+        - Honored (5100/12000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName5-Tichondrius (ALLIANCE, Lvl 19), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), ShamanCharName2-Tichondrius (HORDE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName7-Tichondrius (HORDE, Lvl 82), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), MonkCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), PriestCharName3-Tichondrius (HORDE, Lvl 20), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName5-Tichondrius (HORDE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Blackwater Cartel (Undermine) (2675, NEUTRAL) [WB]
+        - Honored (4950/12000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName5-Tichondrius (ALLIANCE, Lvl 19), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), ShamanCharName2-Tichondrius (HORDE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName7-Tichondrius (HORDE, Lvl 82), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), MonkCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), PriestCharName3-Tichondrius (HORDE, Lvl 20), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName5-Tichondrius (HORDE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Steamwheedle Cartel (Undermine) (2677, NEUTRAL) [WB]
+        - Honored (4900/12000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName5-Tichondrius (ALLIANCE, Lvl 19), HunterCharName2-Mal'Ganis (HORDE, Lvl 12), MonkCharName6-Tichondrius (ALLIANCE, Lvl 10), ShamanCharName2-Tichondrius (HORDE, Lvl 80), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DeathKnightCharName1-Aerie Peak (HORDE, Lvl 70), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName7-Tichondrius (HORDE, Lvl 82), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), MageCharName1-Mal'Ganis (HORDE, Lvl 80), MageCharName2-Tichondrius (HORDE, Lvl 80), PaladinCharName2-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), MonkCharName1-Aerie Peak (HORDE, Lvl 80), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), WarriorCharName1-Aerie Peak (ALLIANCE, Lvl 70), PaladinCharName1-Mal'Ganis (HORDE, Lvl 45), PriestCharName3-Tichondrius (HORDE, Lvl 20), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName5-Tichondrius (HORDE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName1-Aerie Peak (HORDE, Lvl 70), PriestCharName2-Tichondrius (HORDE, Lvl 80), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+
+==============================================================================
+EXPANSION: Midnight (14 tracked)
+==============================================================================
+  [MAXED: 10]
+    OK  Amani Tribe (2696) [WB] -> WarriorCharName2-Tichondrius, ShamanCharName1-Aerie Peak, WarlockCharName1-Tichondrius, HunterCharName4-Aerie Peak, HunterCharName5-Tichondrius, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, DruidCharName1-Mal'Ganis, DruidCharName3-Aerie Peak, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak
+    OK  Blood Knights (Silvermoon Court) (2712) [WB] -> HunterCharName2-Mal'Ganis, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, EvokerCharName1-Tichondrius
+    OK  Farstriders (Silvermoon Court) (2713) [WB] -> HunterCharName2-Mal'Ganis, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, EvokerCharName1-Tichondrius
+    OK  Hara'ti (2704) [WB] -> WarriorCharName2-Tichondrius, WarlockCharName1-Tichondrius, HunterCharName5-Tichondrius, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, DruidCharName1-Mal'Ganis, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak
+    OK  Magisters (Silvermoon Court) (2711) [WB] -> HunterCharName2-Mal'Ganis, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, EvokerCharName1-Tichondrius
+    OK  Ritual Sites (2792) [WB] -> WarriorCharName2-Tichondrius, ShamanCharName1-Aerie Peak, WarlockCharName1-Tichondrius, HunterCharName4-Aerie Peak, HunterCharName5-Tichondrius, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, DruidCharName1-Mal'Ganis, DruidCharName3-Aerie Peak, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak
+    OK  Shades of the Row (Silvermoon Court) (2714) [WB] -> HunterCharName2-Mal'Ganis, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, EvokerCharName1-Tichondrius
+    OK  Silvermoon Court (2710) [WB] -> WarriorCharName2-Tichondrius, ShamanCharName1-Aerie Peak, WarlockCharName1-Tichondrius, HunterCharName4-Aerie Peak, HunterCharName5-Tichondrius, MonkCharName2-Aerie Peak, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, MonkCharName7-Tichondrius, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, DruidCharName1-Mal'Ganis, DruidCharName3-Aerie Peak, RogueCharName5-Tichondrius, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak
+    OK  The Singularity (2699) [WB] -> WarriorCharName2-Tichondrius, ShamanCharName1-Aerie Peak, WarlockCharName1-Tichondrius, HunterCharName4-Aerie Peak, HunterCharName5-Tichondrius, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, DruidCharName1-Mal'Ganis, DruidCharName3-Aerie Peak, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak
+    OK  Valeera Sanguinar (2744) [WB] -> WarriorCharName2-Tichondrius, WarlockCharName1-Tichondrius, HunterCharName5-Tichondrius, HunterCharName2-Mal'Ganis, ShamanCharName2-Tichondrius, RogueCharName6-Tichondrius, DemonHunterCharName2-Tichondrius, DemonHunterCharName1-Aerie Peak, RogueCharName4-Aerie Peak, RogueCharName7-Dalaran, MageCharName1-Mal'Ganis, RogueCharName1-Moon Guard, MonkCharName16-Tichondrius, DeathKnightCharName2-Tichondrius, DruidCharName4-Tichondrius, DruidCharName1-Mal'Ganis, PaladinCharName3-Tichondrius, PriestCharName2-Tichondrius, EvokerCharName1-Tichondrius, HunterCharName3-Aerie Peak, MonkCharName2-Aerie Peak, MonkCharName7-Tichondrius, RogueCharName5-Tichondrius
+  [INCOMPLETE: 4]
+    --> Zul'jarra's Forces (2772, NEUTRAL) [WB]
+        - Renown 18 (655/2500): RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90)
+        - Renown 17 (2330/2500): HunterCharName2-Mal'Ganis (HORDE, Lvl 12), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Renown 17 (1255/2500): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+        - Renown 16 (630/2500): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), ShamanCharName2-Tichondrius (HORDE, Lvl 80), MageCharName1-Mal'Ganis (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName2-Tichondrius (HORDE, Lvl 80)
+        - Renown 10 (2140/2500): ShamanCharName1-Aerie Peak (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80)
+    --> Slayer's Duellum (2770, NEUTRAL) [PVP/PVE-QUESTS,WB]
+        - Honored (3480/12000): HunterCharName2-Mal'Ganis (HORDE, Lvl 12), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Honored (280/12000): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), ShamanCharName2-Tichondrius (HORDE, Lvl 80), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), MageCharName1-Mal'Ganis (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName2-Tichondrius (HORDE, Lvl 80), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+        - Friendly (1980/6000): MonkCharName2-Aerie Peak (HORDE, Lvl 19), MonkCharName7-Tichondrius (HORDE, Lvl 82), RogueCharName5-Tichondrius (HORDE, Lvl 80)
+        - Friendly (680/6000): PriestCharName3-Tichondrius (HORDE, Lvl 20)
+        - Neutral (900/3000): MonkCharName3-Aerie Peak (ALLIANCE, Lvl 80), MonkCharName8-Tichondrius (ALLIANCE, Lvl 80), MonkCharName10-Tichondrius (ALLIANCE, Lvl 80), HunterCharName1-Mal'Ganis (HORDE, Lvl 53)
+    --> Captain Tokka (2773, NEUTRAL) [WB]
+        - Cursed Angler (1600/2600): DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90)
+        - Cursed Angler (1000/2600): RogueCharName6-Tichondrius (ALLIANCE, Lvl 90)
+        - Cursed Angler (200/2600): HunterCharName2-Mal'Ganis (HORDE, Lvl 12), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), EvokerCharName1-Tichondrius (HORDE, Lvl 90)
+        - Doomed Sailor (1200/2600): DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+        - Doomed Sailor (550/2600): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), ShamanCharName1-Aerie Peak (HORDE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName4-Aerie Peak (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), ShamanCharName2-Tichondrius (HORDE, Lvl 80), MageCharName1-Mal'Ganis (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), DruidCharName3-Aerie Peak (ALLIANCE, Lvl 80), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName2-Tichondrius (HORDE, Lvl 80)
+    --> Midnight Track #2838 (2838, NEUTRAL) [WB]
+        - Neutral (101/500): HunterCharName2-Mal'Ganis (HORDE, Lvl 12), RogueCharName6-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName2-Tichondrius (ALLIANCE, Lvl 90), DemonHunterCharName1-Aerie Peak (ALLIANCE, Lvl 80), RogueCharName4-Aerie Peak (ALLIANCE, Lvl 70), RogueCharName7-Dalaran (ALLIANCE, Lvl 46), EvokerCharName1-Tichondrius (HORDE, Lvl 90), HunterCharName3-Aerie Peak (HORDE, Lvl 70)
+        - Neutral (100/500): WarriorCharName2-Tichondrius (ALLIANCE, Lvl 80), WarlockCharName1-Tichondrius (HORDE, Lvl 80), HunterCharName5-Tichondrius (HORDE, Lvl 80), ShamanCharName2-Tichondrius (HORDE, Lvl 80), MageCharName1-Mal'Ganis (HORDE, Lvl 80), RogueCharName1-Moon Guard (HORDE, Lvl 10), MonkCharName16-Tichondrius (HORDE, Lvl 90), DeathKnightCharName2-Tichondrius (HORDE, Lvl 80), DruidCharName4-Tichondrius (HORDE, Lvl 80), DruidCharName1-Mal'Ganis (HORDE, Lvl 48), PaladinCharName3-Tichondrius (HORDE, Lvl 81), PriestCharName2-Tichondrius (HORDE, Lvl 80)
+
+##############################################################################
+# ACHIEVEMENTS REPORT (4303 unique completed IDs across 41 chars)
+##############################################################################
+
+==============================================================================
+LOREMASTER METAS (The Loremaster: 7520)
+==============================================================================
+  Overall 'The Loremaster' (7520): INCOMPLETE
+
+  [COMPLETE] Loremaster of Eastern Kingdoms (1676,)
+  [INCOMPLETE (7/14 tracked parts)] Loremaster of Kalimdor (1678,)
+    Done:   Ashenvale (A/H), Bloodmyst Isle (A) or Northern Barrens (H), Darkshore (A) or Azshara (H), Desolace, Felwood, Silithus, Stonetalon Mountains (A/H)
+    Needed: Dustwallow Marsh (A/H) (4929, 4978), Feralas (A/H) (4932, 4979), Southern Barrens (A/H) (4937, 4981), Tanaris (4935,), Thousand Needles (4938,), Un'Goro Crater (4939,), Winterspring (4940,)
+  [COMPLETE] Loremaster of Outland (1262,)
+  [INCOMPLETE (0/8 tracked parts)] Loremaster of Northrend (41,)
+    Needed: Nothing Boring About Borean [Borean Tundra] (A/H) (33, 1358), I've Toured the Fjord [Howling Fjord] (A/H) (34, 1356), Might of Dragonblight (A/H) (35, 1359), Fo' Grizzle My Shizzle (A/H) (37, 1357), The Empire of Zul'Drak (36,), Into the Basin [Sholazar] (39,), The Summit of Storm Peaks (38,), Icecrown: The Final Goal (40,)
+  [INCOMPLETE (2/5 tracked parts)] Loremaster of Cataclysm (4875,)
+    Done:   Coming Down the Mountain [Hyjal], Deep into Deepholm [Deepholm]
+    Needed: Sinking into Vashj'ir [Vashj'ir] (A/H) (4869, 4982), Unearthing Uldum [Uldum] (4872,), Fading into Twilight [Twilight Highlands] (A/H) (4873, 5501)
+  [COMPLETE] Loremaster of Pandaria (6541,)
+  [COMPLETE] Loremaster of Draenor (A) - either faction counts (9833,)
+  [COMPLETE] Loremaster of Draenor (H) - either faction counts (9923,)
+  [COMPLETE] Loremaster of Legion (11157,)
+  [COMPLETE] Loremaster of Kul Tiras (A) - or Zandalar counts (12593,)
+  [COMPLETE] Loremaster of Zandalar (H) - or Kul Tiras counts (13294,)
+  [INCOMPLETE (4/8 tracked parts)] Loremaster of Shadowlands (14280,)
+    Done:   The Path to Ascension [Bastion], Blade of the Primus [Maldraxxus], Awaken, Ardenweald, The Master of Revendreth [Revendreth]
+    Needed: Sojourner of Bastion (14801,), Sojourner of Maldraxxus (14799,), Sojourner of Ardenweald (14800,), Sojourner of Revendreth (14798,)
+  [COMPLETE] Loremaster of the Dragon Isles (not part of The Loremaster) (16585,)
+  [COMPLETE] Loremaster of Khaz Algar (not part of The Loremaster) (20596,)
+  [COMPLETE] Loremaster of Midnight (not part of The Loremaster) (62110,)
+
+==============================================================================
+EXPANSION META ACHIEVEMENTS
+==============================================================================
+  [INCOMPLETE (7/18 tracked parts)] BfA: A Farewell to Arms (Mount: Jani's Trashpile) (40953,)
+    Done:   Uldir, Battle of Dazar'alor, Crucible of Storms, The Eternal Palace, Ny'alotha, the Waking City, Azerothian Diplomat, Dressed to Kill: Battle for Azeroth
+    Needed: Battle for Azeroth Dungeon Hero (12807,), I'm On Island Time (40956,), War Stories (40955,), Expedition Leader (13134,), Maximum Effort (40957,), Undersea Usurper (13638,), Mecha-Done (13541,), Black Empire State of Mind (40959,), Through the Depths of Visions (13994,), Full Heart, Can't Lose (40958,), To All the Squirrels I Set Sail to See (14730,)
+  [INCOMPLETE (4/16 tracked parts)] SL: Back from the Beyond (Mount: Zovaal's Soul Eater) (20501,)
+    Done:   Castle Nathria, Re-Re-Re-Renowned, Sanctum of Domination, Sepulcher of the First Ones
+    Needed: Chains of Domination (14961,), Dead Men Tell Some Tales (15647,), Fake It 'Til You Make It (15178,), From A to Zereth (15336,), Many, Many Things (15079,), Myths of the Shadowlands Dungeons (15651,), On the Offensive (15035,), Sanctum Superior (15025,), Secrets of the First Ones (15259,), Shadowlands Dilettante (15649,), Tower Ranger (15324,), Walking in Maw-mphis (15648,)
+  [INCOMPLETE (8/14 tracked parts)] DF: A World Awoken (Mount: Taivan) (19458,)
+    Done:   Vault of the Incarnates, Aberrus, the Shadowed Crucible, Amirdrassil, the Dream's Hope, Myths of the Dragonflight Dungeons, Loremaster of the Dragon Isles, Friend of the Dragon Isles, Dragon Isles Pathfinder, Dream On
+    Needed: Dragon Quests (19463,), Oh My God, They Were Clutchmates (19466,), Across the Isles (19486,), You Know How to Reach Me (17543,), Que Zara(lek), Zara(lek) (17785,), Now THIS is Dragon Racing! (19478,)
+  [INCOMPLETE (8/10 tracked parts)] TWW: Worldsoul-Searching (Mount: Geargrinder Mk. 11) (61451,)
+    Done:   Nerub-ar Palace, Liberation of Undermine, Manaforge Omega, All That Khaz, The War Within Pathfinder, Glory of the War Within Delver, Going Goblin Mode, Owner of a Radiant Heart
+    Needed: You Xal Not Pass (41201,), Unraveled and Persevering (60889,)
+  [INCOMPLETE (0/4 tracked parts)] Midnight: Light Up the Night (Mount: Brilliant Petalwing) (62386,)
+    Needed: Forever Song (62261,), Making an Amani Out of You (61453,), That's Aln, Folks! (62260,), Yelling into the Voidstorm (62256,)
+  [INCOMPLETE (2/7 tracked parts)] Legion: Broken Memories (42114,)
+    Done:   Loremaster of Legion, Good Suramaritan [Suramar]
+    Needed: Treasures of Azsuna (11256,), Treasures of Val'sharah (11258,), Treasures of Highmountain (11257,), Treasures of Stormheim (11259,), Treasures of Suramar (11260,)
+
+==============================================================================
+GLORY META ACHIEVEMENTS (Dungeons, Raids, Delves)
+==============================================================================
+  [COMPLETE] Glory of the Hero (Mount: Red Proto-Drake) (2136,)
+  [INCOMPLETE (15/16 tracked parts)] Glory of the Raider (10 player) (2137,)
+    Done:   The Dedicated Few (10 player), Arachnophobia (10 player), Make Quick Werk of Him (10 player), The Safety Dance (10 player), Momma Said Knock You Out (10 player), Shocking! (10 player), Subtraction (10 player), The Spellweaver's Downfall (10 player), You Don't Have an Eternity (10 player), A Poke in the Eye (10 player), Gonna Go When the Volcano Blows (10 player), The Twilight Zone (10 player), The Hundred Club (10 player), Denyin' the Scion (10 player), Just Can't Get Enough (10 player)
+    Needed: And They Would All Go Down Together (10 player) (2176,)
+  [COMPLETE] Glory of the Raider (25 player) (2138,)
+  [INCOMPLETE (15/16 tracked parts)] Glory of the Icecrown Raider (10 player) (Mount: Bloodbathed Frostbrood Vanquisher) (4602,)
+    Done:   Heroic: Storming the Citadel (10 player), Heroic: The Plagueworks (10 player), Heroic: The Crimson Hall (10 player), Heroic: The Frostwing Halls (10 player), Boned (10 player), Full House (10 player), I'm on a Boat (10 player), I've Gone and Made a Mess (10 player), Dances with Oozes (10 player), Flu Shot Shortage (10 player), Nausea, Heartburn, Indigestion... (10 player), The Orb Whisperer (10 player), Once Bitten, Twice Shy (10 player), Portal Jockey (10 player), All You Can Eat (10 player)
+    Needed: Been Waiting a Long Time for This (10 player) (4601,)
+  [COMPLETE] Glory of the Icecrown Raider (25 player) (Mount: Icebound Frostbrood Vanquisher) (4603,)
+  [INCOMPLETE (6/25 tracked parts)] Glory of the Cataclysm Hero (Mount: Volcanic Stone Drake) (4845,)
+    Done:   Arrested Development, No Static at All, Ready for Raiding, Prototype Prodigy, Vigorous VanCleef Vindicator, Don't Need to Break Eggs to Make an Omelet
+    Needed: Cataclysm Dungeon Hero (4844,), Crushing Bones and Cracking Skulls (5281,), Too Hot to Handle (5283,), Ascendant Descending (5284,), Rotten to the Core (5287,), Extra Credit Bonus Stage (5289,), Kill It With Fire! (5290,), Acrocalypse Now (5291,), Headed South (5292,), I Hate That Song (5293,), Straw That Broke the Camel's Back (5294,), Sun of a.... (5295,), Faster Than the Speed of Light (5296,), Rat Pack (5367,), It's Frost Damage (5369,), I'm on a Diet (5370,), Pardon Denied (5503,), To the Ground! (5504,), Bullet Time (5505,)
+  [INCOMPLETE (18/24 tracked parts)] Glory of the Cataclysm Raider (Mount: Drake of the East Wind) (4853,)
+    Done:   Heroic: Magmaw, Heroic: Omnotron Defense System, Heroic: Maloriak, Heroic: Atramedes, Heroic: Chimaeron, Heroic: Nefarian, Heroic: Halfus Wyrmbreaker, Heroic: Valiona and Theralion, Heroic: Ascendant Council, Heroic: Cho'gall, Heroic: Conclave of Wind, Heroic: Al'Akir, Parasite Evening, Achieve-a-tron, Silence is Golden, Full of Sound and Fury, Elementary, The Abyss Will Gaze Back Into You
+    Needed: Aberrant Behavior (5310,), Keeping it in the Family (4849,), The Only Escape (5300,), Double Dragon (4852,), Stay Chill (5304,), Four Play (5305,)
+  [COMPLETE] Glory of the Firelands Raider (Mount: Corrupted Egg of Millagazor) (5828,)
+  [INCOMPLETE (10/13 tracked parts)] Glory of the Dragon Soul Raider (Mount: Twilight Harbinger) (6169,)
+    Done:   Heroic: Morchok, Heroic: Warlord Zon'ozz, Heroic: Yor'sahj the Unsleeping, Heroic: Hagara the Stormbinder, Heroic: Ultraxion, Heroic: Warmaster Blackhorn, Don't Stand So Close to Me, Minutes to Midnight, Maybe He'll Get Dizzy..., Chromatic Champion
+    Needed: Taste the Rainbow! (6129,), Ping Pong Champion (6128,), Deck Defender (6105,)
+  [INCOMPLETE (10/28 tracked parts)] Glory of the Pandaria Hero (Mount: Crimson Cloud Serpent) (6927,)
+    Done:   Pandaria Dungeon Hero, Hydrophobia, Cleaning Up, How Did He Get Up There?, Glintrok N' Roll, Bomberman, Attention to Detail, Rattle No More, Sanguinarian, Where's My Air Support?
+    Needed: Seeds of Doubt (6671,), Hopocalypse Now! (6420,), Keep Rollin' Rollin' Rollin' (6089,), Ling-Ting's Herbal Journey (6402,), What Does This Button Do? (6736,), Quarrelsome Quilen Quintet (6713,), Respect (6477,), The Obvious Solution (6472,), Hate Leads to Suffering (6471,), Conscriptinator (6476,), Humane Society (6684,), Mosh Pit (6427,), Burning Man (6928,), And Stay Dead! (6929,), School's Out Forever (6821,), Return to Sender (6485,), Run with the Wind (6822,), Polyformic Acid Science (6715,)
+  [INCOMPLETE (26/29 tracked parts)] Glory of the Pandaria Raider (Mount: Heavenly Crimson Cloud Serpent) (6932,)
+    Done:   Anything You Can Do, I Can Do Better..., Sorry, Were You Looking for This?, Overzealous, Candle in the Wind, Like an Arrow to the Face, Less Than Three, I Heard You Like Amber..., Timing is Everything, Face Clutchers, Who's Got Two Green Thumbs?, The Mind-Killer, Heroic: Stone Guard, Heroic: Feng the Accursed, Heroic: Gara'jal the Spiritbinder, Heroic: Four Kings, Heroic: Elegon, Heroic: Will of the Emperor, Heroic: Imperial Vizier Zor'lok, Heroic: Blade Lord Ta'yak, Heroic: Garalon, Heroic: Wind Lord Mel'jarak, Heroic: Amber-Shaper Un'sok, Heroic: Grand Empress Shek'zeer, Heroic: Protectors of the Endless, Heroic: Tsulong, Heroic: Lei Shi
+    Needed: Must Love Dogs (6823,), Straight Six (6686,), Power Overwhelming (6717,)
+  [INCOMPLETE (18/23 tracked parts)] Glory of the Thundering Raider (Mount: Armored Skyscreamer) (8124,)
+    Done:   Heroic: Jin'rokh the Breaker, Heroic: Horridon, Heroic: Council of Elders, Heroic: Tortos, Heroic: Megaera, Heroic: Ji-Kun, Heroic: Durumu the Forgotten, Heroic: Primordius, Heroic: Dark Animus, Heroic: Iron Qon, Heroic: Twin Empyreans, Cretaceous Collector, Cage Match, One-Up, Genetically Unmodified Organism, Ritualist Who?, Can't Touch This, From Dusk 'til Dawn
+    Needed: Lightning Overload (8094,), Head Case (8082,), Soft Hands (8097,), You Said Crossing the Streams Was Bad (8098,), A Complete Circuit (8090,)
+  [INCOMPLETE (9/14 tracked parts)] Glory of the Orgrimmar Raider (Mount: Galakras) (8454,)
+    Done:   No More Tears, Go Long, None Shall Pass, Swallow Your Pride, The Immortal Vanguard, Rescue Raiders, Gamon Will Save Us!, Lasers and Magnets and Drills! Oh My!, Strike!
+    Needed: Fire in the Hole! (8520,), Unlimited Potential (8538,), Criss Cross (8529,), Giant Dinosaur vs. Mega Snail (8527,), Now We are the Paragon (8531,)
+  [INCOMPLETE (11/17 tracked parts)] Glory of the Draenor Raider (Mount: Gorestrider Gronnling) (8985,)
+    Done:   Flame On!, More Like Wrecked-us, Brothers in Arms, Pair Annihilation, Stamp Stamp Revolution, Fain Would Lie Down, The Steel Has Been Brought, There's Always a Bigger Train, Ya, We've Got Time..., Would You Give Me a Hand?, Be Quick or Be Dead
+    Needed: Hurry Up, Maggot! (8947,), A Fungus Among Us (8975,), Lineage of Power (8977,), The Iron Price (8978,), He Shoots, He Ores (8979,), Ashes, Ashes... (8952,)
+  [INCOMPLETE (8/19 tracked parts)] Glory of the Draenor Hero (Mount: Frostplains Battleboar) (9396,)
+    Done:   Draenor Dungeon Hero, Come With Me If You Want to Live, Is Draenor on Fire?, Expert Timing, Take Cover!, Water Management, Weed Whacker, Magnets, How Do They Work?
+    Needed: A Gift of Earth and Fire (8993,), Militaristic, Expansionist (9083,), ...They All Fall Down (9023,), This Is Why We Can't Have Nice Things (9024,), No Ticket (9007,), What's Your Sign? (9018,), Icky Ichors (9025,), Souls of the Lost (9026,), Leeeeeeeeeeeeeroy...? (9058,), Bridge Over Troubled Fire (9056,), Dragonmaw? More Like Dragonfall! (9057,)
+  [INCOMPLETE (9/13 tracked parts)] Glory of the Hellfire Raider (Mount: Infernal Direwolf) (10149,)
+    Done:   Nearly Indestructible, Waves Came Crashing Down All Around, Don't Fear the Reaper, A Race Against Slime, Pro Toss, This Land Was Green and Good Until..., You Gotta Keep 'em Separated, Non-Lethal Enforcer, Echoes of Doomfire
+    Needed: Turning the Tide (10057,), Get In My Belly! (9979,), I'm a Soul Man (10086,), Bad Manner(oth) (10030,)
+  [COMPLETE] Glory of the Legion Hero (Mount: Leyfeather Hippogryph) (11163,)
+  [COMPLETE] Glory of the Legion Raider (Mount: Grove Defiler) (11180,)
+  [INCOMPLETE (3/9 tracked parts)] Glory of the Tomb Raider (Title: The Tomb Raider) (11763,)
+    Done:   Bingo!, Great Soul, Great Purpose, Dark Souls
+    Needed: Fel Turkey! (11724,), Grin and Bear It (11696,), Five Course Seafood Buffet (11676,), Sky Walker (11675,), Wax On, Wax Off (11773,), Grand Fin-ale (11699,)
+  [INCOMPLETE (4/11 tracked parts)] Glory of the Argus Raider (Mount: Antoran Gloomhound) (11987,)
+    Done:   Hard to Kill, Together We Stand, This is the War Room!, Spheres of Influence
+    Needed: Worm-monger (11930,), Portal Combat (11928,), Don't Sweat the Technique (11915,), Hounds Good To Me (12065,), The World Revolves Around Me (12030,), Remember the Titans (12046,), Stardust Crusaders (12257,)
+  [COMPLETE] Glory of the Ulduar Raider (Mount: Rusted Proto-Drake and Ironbound Proto-Drake) (12401,)
+  [INCOMPLETE (3/8 tracked parts)] Glory of the Uldir Raider (Mount: Bloodgorged Crawg) (12806,)
+    Done:   Thrash Mouth - All Stars, Edgelords, Existential Crisis
+    Needed: Double Dribble (12551,), Elevator Music (12937,), Parental Controls (12938,), What's in the Box? (12828,), Now We Got Bad Blood (12772,)
+  [INCOMPLETE (7/24 tracked parts)] Glory of the Wartorn Hero (Mount: Reins of the Obsidian Krolusk) (12812,)
+    Done:   That Sweete Booty, Run Wild Like a Man On Fire, Alchemical Romance, Taint Nobody Got Time For That, Sporely Alive, Stand by Me, Wrap God
+    Needed: Pecking Order (12550,), I'm in Charge Now! (12548,), Losing My Profession (12489,), Breath of the Shrine (12600,), The Void Lies Sleeping (12601,), Trust No One (12602,), Bringing Hexy Back (12270,), Gold Fever (12272,), It's Lit! (12273,), Not a Fun Guy (12549,), Remix to Ignition (12457,), Shot Through the Heart (12462,), Pitch Invasion (12855,), Ready for Raiding VI (12854,), A Fish Out of Water (12726,), It Belongs in a Mausoleum! (12722,), How to Keep a Mummy (12723,)
+  [INCOMPLETE (2/9 tracked parts)] Glory of the Dazar'alor Raider (Mount: Dazar'alor Windreaver) (13315,)
+    Done:   Walk the Dinosaur, We Got Spirit, How About You?
+    Needed: Can I Get a Hek Hek Hek Yeah? (13316,), Praise the Sunflower (13345,), Barrel of Monkeys (13383,), Snow Fun Allowed (13410,), I Got Next! (13401,), Hidden Dragon (13431,), De Lurker Be'loa (13430,)
+  [INCOMPLETE (1/8 tracked parts)] Glory of the Eternal Raider (Mount: Azshari Bloatray) (13687,)
+    Done:   Simple Geometry
+    Needed: You and What Army? (13684,), Fun Run (13767,), Intro to Marine Biology (13628,), If It Pleases the Court (13633,), A Smack of Jellyfish (13724,), Lactose Intolerant (13716,), The Best of Us (13768,)
+  [INCOMPLETE (1/12 tracked parts)] Glory of the Ny'alotha Raider (Mount: Wriggling Parasite) (14146,)
+    Done:   It's Not A Cult
+    Needed: Smoke Test (14019,), Mana Sponge (14008,), Phase 3: Prophet (14037,), Buzzer Beater (14024,), Realizing Your Potential (14023,), You Can Pet the Dog, But... (13990,), Temper Tantrum (14026,), Total Annihilation (14139,), How? Isn't it Obelisk? (13999,), Bloody Mess (14038,), Cleansing Treatment (14147,)
+  [INCOMPLETE (1/24 tracked parts)] Glory of the Shadowlands Hero (Mount: Voracious Gorger) (14322,)
+    Done:   Ready for Raiding VII
+    Needed: Bountiful Harvest (14295,), Surgeon's Supplies (14320,), Hooked On Hydroponics (14503,), Someone Could Trip on These! (14291,), Hunger for Knowledge (14375,), Full Gores Meal (14347,), Going Viral (14296,), Riding with my Slimes (14292,), Picking Up the Pieces (14567,), Breaking Bad (14284,), Nobody Puts Denathrius in a Corner (14352,), Couple's Therapy (14374,), Highly Communicable (14354,), Thinking with... (14606,), Goliath Offline (14331,), ExSPEARiential (14323,), I Can See My House From Here (14327,), Three Choose One (14297,), Fresh Meat! (14607,), Royal Rumble (14533,), Residue Evil (14286,), I Only Have Eyes For You (14290,), Kaal-ed Shot (14289,)
+  [INCOMPLETE (1/10 tracked parts)] Glory of the Nathria Raider (Mount: Rampart Screecher) (14355,)
+    Done:   Clear Conscience
+    Needed: Blind as a Bat (14293,), Taking Care of Business (14523,), Burning Bright (14608,), Private Stock (14617,), Feed the Beast (14376,), I Don't Know What I Expected (14524,), Pour Decision Making (14619,), Dirtflap's Revenge (14294,), Feed Me, Seymour! (14525,)
+  [INCOMPLETE (1/10 tracked parts)] Glory of the Dominant Raider (Mount: Hand of Hrestimorak) (15130,)
+    Done:   Flawless Fate
+    Needed: Name A Better Duo, I'll Wait (14998,), Eye Wish You Were Here (15065,), To the Nines (15003,), Tormentor's Tango (15105,), I Used to Bullseye Deeprun Rats Back Home (15058,), Whack-A-Soul (15131,), Knowledge is Power (15132,), Together Forever (15108,), This World is a Prism (15133,)
+  [COMPLETE] Glory of the Sepulcher Raider (Mount: Shimmering Aurelid) (15491,)
+  [INCOMPLETE (3/24 tracked parts)] Glory of the Dragonflight Hero (Mount: Shellack) (16295,)
+    Done:   Hungry Hungry Hornswog, Ready for Raiding VIII, You Must Be Made of Hide
+    Needed: See Me After Class (16434,), Duck, Duck, Spruce! (16329,), Growlbossify (16296,), All Bark, All Bite (16430,), So You Can Kill This in a Way That Matters... (16404,), Toxicity Strike Team (16517,), Go With the Flow (16427,), Knowledge is... Preserved? (16438,), Liquid Hot Magma (16453,), Are You My Broodmother? (16440,), Dragon Kill Points (16402,), Does Steam Do Fire Damage? (16320,), Icy What You Did There (16445,), The Cracked Crystal (16331,), What Are The Chances... (16447,), Weapons of the Maruukai (16456,), Ohuna Incubation (16620,), Nokhud Deed Goes Unnoticed (16602,), It's a Trogg Eat Trogg World (16337,), No, You're Stunning! (16282,), Like Sands Through the Hourglass (16281,)
+  [COMPLETE] Glory of the Vault Raider (Mount: Raging Magmammoth) (16355,)
+  [INCOMPLETE (0/9 tracked parts)] Glory of the Aberrus Raider (Mount: Shadowflame Shalewing) (18251,)
+    Needed: Cosplate (18229,), I'll Make My Own Shadowflame (18168,), Tabula Rasa (18173,), Are You Even Trying? (18228,), Whac-A-Swog (18230,), Eggscellent Eggsecution (18193,), Escar-Go-Go-Go (18172,), Objects in Transit May Shatter (18149,), We'll Never See That Again, Surely (17877,)
+  [INCOMPLETE (0/9 tracked parts)] Glory of the Dream Raider (Mount: Reins of the Shadow Dusk Dreamsaber) (19349,)
+    Needed: Meaner Pastures (19322,), Cruelty Free (19320,), Swog Champion (19321,), Ducks In A Row (19193,), Don't Let the Doe Hit You On The Way Out (19089,), A Dream Within a Dream (19394,), Haven't We Done This Before? (19319,), Whelp, I'm Lost (19393,), Memories of Teldrassil (19390,)
+  [INCOMPLETE (0/8 tracked parts)] Glory of the Nerub-ar Raider (Mount: Shadowed Swarmite) (40232,)
+    Needed: Slimy Yet Satisfying (40261,), You Can't See Me (40260,), Sik Parry Bro (40255,), Cowabunga (40262,), Would You Still /love Me if I Was a Worm... (40263,), Kill Streak (40264,), Love is in the Lair (40730,), Missed 'Em by That Much (40266,)
+  [COMPLETE] Glory of the War Within Delver (Mount: Ivory Goliathus) (40438,)
+  [COMPLETE] Glory of the Liberation of Undermine Raider (Mount: Junkmaestro's Magnetomech) (41286,)
+  [COMPLETE] Glory of the Omega Raider (Mount: Umbral K'arroc) (41597,)
+  [COMPLETE] Glory of the Midnight Raider (Mount: Tenebrous Harrower) (61380,)
+  [COMPLETE] Glory of the War Within Hero (61566,)
+  [COMPLETE] Glory of the Midnight Hero (61568,)
+  [INCOMPLETE (3/4 tracked parts)] Glory of the Midnight Delver (Mount: Giganto Manis) (61906,)
+    Done:   Delve Loremaster: Midnight, Curio Fanatic: Midnight, My Shady Nemesis or My Venomous Nemesis
+    Needed: Midnight: Leave No Treasure Unfound (61901,)
+  [INCOMPLETE (1/8 tracked parts)] Glory of the Venomous Raider (Mount: Crimson Venomfang) (63254,)
+    Done:   Accidental Inclusion
+    Needed: Well, Well, Little Sky (63418,), Is Venom Stasis A Joke To You? (63250,), Kept You Waiting Huh? (63397,), Jumping Through Hoops (63391,), Taking a Bite out of Slime (63656,), Watch Out Behind You (63669,), No Egg Scramble (63609,)
+
+==============================================================================
+PATHFINDER ACHIEVEMENTS
+==============================================================================
+  [COMPLETE] Draenor Pathfinder (Mount: Soaring Skyterror) (10018,)
+  [COMPLETE] Broken Isles Pathfinder, Part One (Reward: Increased Mount Speed in Broken Isles) (11190,)
+  [COMPLETE] Broken Isles Pathfinder, Part Two (Reward: Increased Mount Speed in Broken Isles) (11446,)
+  [COMPLETE] Battle for Azeroth Pathfinder, Part One (Reward: Increased Mount Speed in Kul Tiras and Zandalar) (12989,)
+  [CHECK IN GAME: all tracked parts done, meta not recorded] Battle for Azeroth Pathfinder, Part Two (Mount: Wonderwing 2.0) [also needs Revered: Rustbolt Resistance, plus Waveblade Ankoan (A) or The Unshackled (H)] (13250,)
+    Done:   Battle for Azeroth Pathfinder, Part One, Explore Nazjatar, Explore Mechagon
+  [COMPLETE] Dragon Isles Pathfinder (19307,)
+  [COMPLETE] The War Within Pathfinder (40231,)
+  [COMPLETE] Midnight Pathfinder (Reward: Finery Funds) (61839,)
+
+==============================================================================
+HOLIDAY META ACHIEVEMENT
+==============================================================================
+  [COMPLETE] What a Long, Strange Trip It's Been (Mount: Violet Proto-Drake) (2144,)
+
+==============================================================================
+USER PREFERENCES & CHARACTER DESIGNATIONS (wow-completionism.conversation-summary-cache.txt)
+==============================================================================
+# ==============================================================================
+# WoW Completionism Preferences & Character Designations
+# ==============================================================================
+
+## HARD CONSTRAINTS & PLAYSTYLE RULES
+- EvokerCharName1-Tichondrius (Horde, Lvl 90) is STRICTLY RESERVED for "Insane in the Membrane" ONLY. Do NOT assign EvokerCharName1 to any non-Insane farming lists (including Horde BGs or TBC reps) until that is done unless those assignements to NOT touch Insane factions.
+- Skip [PVP-ONLY] reputations (WSG, AB, Ashran, Talon's Vengeance) unless I explicitly ask for them.
+- Track Tabards (Championing + Faction Reward/Cosmetic) with [✓ ✓] status (1st ✓ = requirement met, 2nd ✓ = verified in Appearances tab).
+- Dismiss pets/guardians when one-shotting dungeon mobs with Championing tabards so killing blows always award tabard rep.
+- Timeways buffs may only be applicable to max rank characters for reputation, so evaluate whether the 50% buff is going to work on an assigned character during those weeks. If not the math becomes "is this faster from lower rep with the buff on a max level character, or does the lower level character have enough established rep to do it but then the date it is done is not a factor"
+
+## CHARACTER DESIGNATIONS (REPUTATIONS & METAS)
+- Insane in the Membrane: EvokerCharName1-Tichondrius
+  * Bloodsail Buccaneers -> Honored (0/12,000); grab "Dressing the Part" + "Avast Ye, Admiral!" before rebuilding Cartel.
+  * Steamwheedle Cartel -> Exalted via Southsea Pirates (Lost Rigger Cove, Tanaris) + Fray Island (final Gadgetzan point).
+  * Ravenholdt -> Syndicate (Northfold Manor) to 11,999/12,000 Honored, then ~1,400 Heavy Junkboxes.
+  * Darkmoon Faire -> Finish Exalted during Jan 3–9, 2027 DMF (+10% WHEE!/Top Hat).
+
+- Alliance City Tabards + Botanica (Normal): RogueCharName4-Aerie Peak (Alliance, Lvl 70)
+  * Chain: Exodar Tabard (double-dipping The Sha'tar) -> Gnomeregan Tabard -> Gilneas Tabard -> Tushui Pandaren Tabard.
+  * Also primary candidate for Wintersaber Trainers (Alliance-only 20-day daily).
+
+- TBC & Classic Assignments:
+  * Lower City (Shadow Labyrinth Normal): DruidCharName1-Mal'Ganis (Revered 4,183/21,000)
+  * Cenarion Circle (AQ20 + Texts): HunterCharName1-Mal'Ganis (Honored 5,788/12,000)
+  * Cenarion Expedition (Steamvault Normal): HunterCharName1-Mal'Ganis (or PaladinCharName1-Mal'Ganis)
+  * Thrallmar (Shattered Halls Normal): HunterCharName1-Mal'Ganis (Honored 4,550/12,000)
+  * Keepers of Time (CoT Heroics): HunterCharName1-Mal'Ganis (Friendly 4,184/6,000)
+  * Honor Hold (Shattered Halls Normal): RogueCharName7-Dalaran (Honored 2,816/12,000)
+  * The Aldor: RogueCharName6-Tichondrius (Honored 5,935/12,000)
+  * The Consortium (Mana-Tombs Normal): RogueCharName6-Tichondrius (Honored 4,517/12,000)
+  * Netherwing: RogueCharName6-Tichondrius (Neutral 850/3,000)
+  * Sporeggar: DemonHunterCharName1-Aerie Peak (Revered 777/21,000)
+  * The Mag'har: PaladinCharName1-Mal'Ganis (Honored 3,385/12,000)
+  * Sha'tari Skyguard & Ogri'la: PaladinCharName1-Mal'Ganis
+  * Unassigned (pick optimal): The Scryers (any non-Aldor alt), Kurenai (Alliance Nagrand), Tranquillien (any Horde alt).
+
+- Upcoming Timewalking / Expansion Mains:
+  * WotLK (Jan 5–12, +50%): DemonHunterCharName1-Aerie Peak (Alliance Vanguard all 4 at Revered 19.2k+); PaladinCharName1-Mal'Ganis (Horde Expedition); double-dip Loremaster of Northrend (0/8).
+  * Cataclysm (Jan 12–19, +50%): RogueCharName7-Dalaran (Guardians of Hyjal Revered 8,300); DruidCharName1-Mal'Ganis (Therazane Deepholm intro); double-dip Loremaster of Cataclysm (Vashj'ir, Uldum, Twilight Highlands).
+  * MoP (Jan 19–26, +50%): DruidCharName1-Mal'Ganis (Shado-Pan Assault, Klaxxi, Emperor Shaohao, Tillers NPCs).
+  * WoD: PaladinCharName1-Mal'Ganis (Vol'jin's Headhunters Revered 20,640, Laughing Skull, Awakened, Saberstalkers).
+
+## ACTIVE TIMELINE & CURRENT FOCUS
+- Current Date Context: Turbulent Timeways VI (Patch 12.1.7) — TBC Week (+50% rep, Dec 29 – Jan 5).
+- Primary Focus: Maximize TBC +50% week + Capital City tabard double-dips, prepare for Jan 4–10 Darkmoon Faire, and finish remaining Loremaster zones (Kalimdor 9/16, Northrend 0/8, Cataclysm 2/5, Shadowlands 4/4 check).
+==============================================================================
+
+Next: attach wow-completionism.output.txt to a new AI conversation and ask for help with it (see STEP 4).
+
