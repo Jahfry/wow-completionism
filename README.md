@@ -114,3 +114,8 @@ Share them only with people and services you're happy to have see that.
 - A newer WoW patch may add achievements this version doesn't list yet.
 - This is a fan project, not affiliated with Blizzard or Completionism.com.
 
+
+## License
+
+Released under [CC0 1.0](LICENSE) (public domain). Written with AI assistance.
+World of Warcraft names and game data belong to Blizzard and are not covered.
