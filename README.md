@@ -18,6 +18,8 @@ and sends your data nowhere.
 
 Achievement lists come from WoW patch 12.1.7.
 
+This repo has 2 example files if you want to see what will be downloaded / generated.
+
 ## What you need
 
 - A [Completionism.com](https://completionism.com) account linked to your Battle.net account
